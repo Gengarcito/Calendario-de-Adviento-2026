@@ -15,7 +15,7 @@
   const DIAS = DATA.dias || [];
   const ANIO = 2026;
 
-  const LS_PROGRESO = "diciembre_contigo_progreso_v1";
+  const LS_PROGRESO = "diciembre_contigo_progreso_2026_v2";
   const LS_MUSICA = "diciembre_contigo_musica_v1";
 
   const $ = (id) => document.getElementById(id);
