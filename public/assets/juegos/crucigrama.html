@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro pequeño crucigrama navideño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091523;--panel:#122336;--panel2:#182c40;--line:#2b4256;--sky:#83d5f5;--gold:#f4d78f;--pink:#f6a9c4;--text:#f8fbff;--muted:#afc2d0;--green:#78dfae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#18374b 0%,transparent 36%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;-webkit-user-select:none;user-select:none}
+button,input{font-family:"DM Sans",sans-serif}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:"Outfit",sans-serif}
+main{max-width:1180px;margin:auto;padding:26px 18px 30px}
+.hero{position:relative;text-align:center;padding:6px 0 22px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.19em;font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,50px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}
+.hero p{color:var(--muted);font-size:16px;margin:0}
+.ornament{position:absolute;color:var(--sky);opacity:.45;font-size:27px}
+.ornament.left{left:6%;top:6px}
+.ornament.right{right:6%;top:20px;color:var(--gold)}
+.btn{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--sky)}
+.btn.gold{background:var(--gold);color:#273043;border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:20px;align-items:start}
+.card{background:rgba(18,35,54,.96);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 45px #0002}
+.card h2{font-size:20px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.board-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:15px}
+.pill{font-size:11px;font-weight:800;color:var(--gold);border:1px solid #705f41;background:#473b292e;border-radius:99px;padding:7px 10px;white-space:nowrap}
+.grid-wrap{max-width:590px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));aspect-ratio:1;gap:2px;background:#24384b;padding:4px;border-radius:9px;overflow:hidden}
+.cell{min-width:0;min-height:0;background:#f4f8fa;color:#142a39;border:0;border-radius:2px;position:relative;text-align:center;padding:0;font-family:"Outfit",sans-serif;font-size:clamp(10px,2vw,22px);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.cell.block{background:#172b3e;pointer-events:none}
+.cell.related{background:#d7eef8}
+.cell.selected{background:#f9dda0;box-shadow:inset 0 0 0 2px #d79c3e;z-index:1}
+.cell.correct{background:#b7ecd0}
+.cell.correct.selected{background:#e9deb0}
+.cell .num{position:absolute;top:1px;left:2px;font:700 clamp(6px,.8vw,10px) "DM Sans",sans-serif;color:#526879}
+.cell.pop{animation:pop .45s ease}
+@keyframes pop{50%{transform:scale(1.12);background:#78dfae}}
+.side{display:grid;gap:18px}
+.clue-group{margin-top:18px}
+.clue-group h3{font-size:15px;color:var(--gold);margin-bottom:10px}
+.clue-list{display:grid;gap:6px}
+.clue{width:100%;text-align:left;color:var(--text);background:#1a3045;border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35}
+.clue:hover,.clue.active{border-color:var(--sky);background:#24445a}
+.clue.done{color:var(--green)}
+.clue strong{color:var(--sky);margin-right:6px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.stat{background:#1a3045;border-radius:11px;padding:11px}
+.stat span{display:block;color:var(--muted);font-size:11px}
+.stat strong{font-family:"Outfit",sans-serif;font-size:22px}
+.progress-track{height:8px;background:#2c4256;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));width:0;transition:width .4s}
+.message{border:1px solid #926c4e;background:#493628;color:#ffe2ba;padding:12px 14px;border-radius:11px;font-size:13px;line-height:1.5;margin:0 0 17px}
+.message.ok{border-color:#367d66;background:#173d39;color:#adf1d0}
+.hidden{display:none!important}
+.field{min-width:0;width:100%;background:#0d1c2c;border:1px solid #3a5265;border-radius:9px;color:var(--text);padding:9px 10px;font-size:12px;-webkit-user-select:text;user-select:text}
+.input-line{display:flex;gap:8px;margin-top:15px}
+.input-line input{flex:1}
+.final{max-width:760px;margin:10px auto;text-align:center;padding:54px 36px;background:radial-gradient(circle at top,#24465c,var(--panel) 68%);border:1px solid #53697b;border-radius:25px;box-shadow:0 20px 70px #0005;position:relative;overflow:hidden}
+.final .sparkle{font-size:48px;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.final h2{font-size:clamp(29px,5vw,48px);color:var(--gold);margin:14px 0 22px}
+.final .letter{white-space:pre-line;color:#e5f1f7;line-height:1.8;font-size:16px;position:relative}
+.final .stats-line{color:var(--sky);margin:26px 0;font-weight:700}
+.final::before{content:'❄ ✨ ❤️ ✦ ❄ ✨ ❤️ ✦';position:absolute;top:8px;left:0;width:100%;color:var(--gold);letter-spacing:18px;opacity:.5;animation:twinkle 2s infinite alternate}
+.footer{text-align:center;color:#8ca9b8;font-size:12px;padding:0 20px 10px}
+.streak-message{margin:0 0 17px;padding:12px 18px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(110deg,#3a2745,#4c3540,#294d53);color:#fff2cb;font-family:"Outfit",sans-serif;font-size:20px;font-weight:800;box-shadow:0 0 22px #f4d78f33;animation:streakIn .65s ease}
+.streak-message.special{background:linear-gradient(110deg,#713b64,#885c28,#306b64);box-shadow:0 0 36px #f4d78f88}
+.streak-message::before,.streak-message::after{content:'✦ ✨ ❄';color:var(--gold);padding:0 12px;display:inline-block;animation:twinkle 1s infinite alternate}
+@keyframes streakIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes twinkle{to{transform:scale(1.25) rotate(12deg);opacity:.5}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){main{padding:18px 10px 24px}.card{padding:14px;border-radius:15px}.side{grid-template-columns:1fr}.grid{gap:1px;padding:2px}.cell .num{font-size:6px;top:0;left:1px}.hero{padding-bottom:18px}.ornament{display:none}.streak-message{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="ornament left">❄</span><span class="ornament right">✧</span>
+    <div class="eyebrow">Un regalo hecho con amor · Navidad</div>
+    <h1>Un pedacito de nosotros <span style="color:var(--pink)">❤️</span></h1>
+    <p>Quince palabras, muchos recuerdos y una sorpresa al final. 🎄</p>
+  </section>
+
+  <div id="notice" class="message hidden" role="status" aria-live="polite"></div>
+  <div id="streak-message" class="streak-message hidden" role="status" aria-live="polite"></div>
+
+  <section id="app-view">
+    <div class="layout">
+      <section class="card">
+        <div class="board-head">
+          <div>
+            <h2 id="board-title">Tu crucigrama</h2>
+            <div id="board-subtitle" class="sub">Toca una casilla o una pista. ¡Tú puedes! ❤️</div>
+          </div>
+          <span class="pill">15 × 15</span>
+        </div>
+        <div class="grid-wrap">
+          <div id="grid" class="grid" role="grid" aria-label="Crucigrama de 15 por 15"></div>
+        </div>
+        <div id="game-entry" class="input-line">
+          <label for="letter-input" class="hidden">Escribe una letra en la casilla seleccionada</label>
+          <input id="letter-input" class="field" maxlength="1" autocomplete="off" autocapitalize="characters" placeholder="Toca una casilla y escribe aquí en el móvil">
+          <button id="toggle-direction" class="btn" title="Cambiar dirección">↔ / ↕</button>
+          <button id="erase" class="btn" title="Borrar letra">⌫</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section id="stats-card" class="card">
+          <h2>Tu aventura ✨</h2>
+          <div class="stat-grid">
+            <div class="stat"><span>Tiempo</span><strong id="time">00:00</strong></div>
+            <div class="stat"><span>Completadas</span><strong id="completed">0</strong></div>
+            <div class="stat"><span>Pendientes</span><strong id="pending">15</strong></div>
+            <div class="stat"><span>Intentos incorrectos</span><strong id="mistakes">0</strong></div>
+            <div class="stat"><span>Racha actual 🔥</span><strong id="streak">0</strong></div>
+            <div class="stat"><span>Mejor racha ✨</span><strong id="best-streak">0</strong></div>
+          </div>
+          <div class="sub" id="progress-text">0% completado</div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </section>
+
+        <section class="card">
+          <h2>Pistas</h2>
+          <p class="sub">Cada pista guarda un recuerdo. Selecciona una para ir a su palabra.</p>
+          <div class="clue-group">
+            <h3>Horizontales →</h3>
+            <div id="across" class="clue-list"></div>
+          </div>
+          <div class="clue-group">
+            <h3>Verticales ↓</h3>
+            <div id="down" class="clue-list"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="final-view" class="final hidden">
+    <div class="sparkle" aria-hidden="true">❄ ✨ ❤️ 🎄 ✨ ❄</div>
+    <h2>¡LO LOGRASTE, LIZ! ❤️</h2>
+    <div class="letter">¡COMPLETASTE NUESTRO CRUCIGRAMA! 🎄 Cada palabra escondía algo de nosotros: nuestros recuerdos, nuestras bromas, nuestros personajes y esas pequeñas cosas que hacen que nuestra historia sea tan bonita. Quería regalarte algo diferente, algo que te sacara una sonrisa y que te recordara todos esos detallitos que compartimos. Y si llegaste hasta aquí, espero que hayas disfrutado este pequeño juego tanto como yo disfruté preparándolo para ti. Te amo hasta el infinito y más allá. ♾️❤️ Con muchísimo cariño, Esteban ❤️ Un pequeño regalo navideño para ti.</div>
+    <div id="final-stats" class="stats-line"></div>
+    <button id="play-again" class="btn gold">Volver a intentarlo</button>
+  </section>
+</main>
+<footer class="footer">Hecho con amor, entre estrellas y copitos de nieve. ✦</footer>
+
+<script>
+const original=[
+["ABRIL","¿En qué mes celebramos nuestro aniversario?"],
+["FROSTY","¿Cómo se llama nuestro primer hijito?"],
+["CHARMANDER","¿Qué Pokémon me recuerda a ti?"],
+["POMPOMPURIN","¿Qué personaje de Sanrio soy yo?"],
+["MACARON","¿Qué personaje de Sanrio eres tú?"],
+["KIWI","¿Cómo se llama uno de nuestros hijitos que también es una fruta?"],
+["ARBOL","¿Qué decoramos con luces y adornos en diciembre?"],
+["ESTRELLA","¿Qué colocamos en la punta del árbol?"],
+["REGALO","¿Qué intercambiamos durante Navidad?"],
+["NIEVE","¿Qué cae del cielo en una Navidad de invierno?"],
+["RENO","¿Qué animal ayuda a Papá Noel a repartir regalos?"],
+["LUCES","¿Qué ponemos en el árbol para iluminarlo?"],
+["INFINITO","Te amo hasta el ______ y más allá."],
+["PAPITA","Yo soy tu ______, (también se come)."],
+["LOFCITO","¿Qué nos gusta hacer cuando nos vemos?"]
+];
+const N=15,$=id=>document.getElementById(id);
+let entries=original.map((x,i)=>({id:i+1,word:x[0],clue:x[1]})),placed=[],missing=[],board=[],values=Array(225).fill(""),mode="preview",active=null,dir="across",seconds=0,mistakes=0,timer=null,completedSet=new Set(),wrongSeen=new Set(),streak=0,bestStreak=0,selected=-1;
+const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+const idx=(r,c)=>r*N+c,position=(p,k)=>({r:p.r+(p.dir==="down"?k:0),c:p.c+(p.dir==="across"?k:0)});
+function flash(text,ok=false){$("notice").textContent=text;$("notice").className="message"+(ok?" ok":"")}
+function clearFlash(){$("notice").classList.add("hidden")}
+function candidates(word,grid,placements,template){
+ let out=[],len=word.length;
+ for(let d of ["across","down"])for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  if(r+(d==="down"?len:1)>N||c+(d==="across"?len:1)>N)continue;
+  let before=d==="across"?[r,c-1]:[r-1,c],after=d==="across"?[r,c+len]:[r+len,c];
+  if((before[0]>=0&&before[1]>=0&&grid[idx(...before)])||(after[0]<N&&after[1]<N&&grid[idx(...after)]))continue;
+  let crosses=0,valid=true;
+  for(let k=0;k<len;k++){
+   let rr=r+(d==="down"?k:0),cc=c+(d==="across"?k:0),existing=grid[idx(rr,cc)];
+   if(existing){if(existing!==word[k]||placements.some(p=>p.dir===d&&p.cells.some(cell=>cell===idx(rr,cc)))){valid=false;break}crosses++}
+   else if(d==="across"?(rr>0&&grid[idx(rr-1,cc)])||(rr<N-1&&grid[idx(rr+1,cc)]):(cc>0&&grid[idx(rr,cc-1)])||(cc<N-1&&grid[idx(rr,cc+1)])){valid=false;break}
+  }
+  if(!valid||(placements.length&&crosses===0))continue;
+  let center=Math.abs(r+(d==="down"?len/2:0)-7)+Math.abs(c+(d==="across"?len/2:0)-7);
+  let bias=template==="horizontal"?(d==="across"?5:0):template==="vertical"?(d==="down"?5:0):0;
+  out.push({r,c,dir:d,score:crosses*22-center*(template==="compact"?2:.6)+bias+Math.random()*5});
+ }
+ return out.sort((a,b)=>b.score-a.score);
+}
+function buildAttempt(template){
+ let grid=Array(225).fill(""),ps=[],list=[...entries].filter(e=>normalize(e.word)&&e.clue.trim());
+ list.sort((a,b)=>normalize(b.word).length-normalize(a.word).length);
+ if(list.length>1&&Math.random()>.65){let first=list.shift();list.splice(Math.floor(Math.random()*Math.min(4,list.length+1)),0,first)}
+ for(let e of list){
+  let w=normalize(e.word),opts=candidates(w,grid,ps,template);
+  if(!opts.length)continue;
+  let choice=opts[Math.floor(Math.random()*Math.min(3,opts.length))],cells=[];
+  for(let k=0;k<w.length;k++){let {r,c}=position(choice,k);grid[idx(r,c)]=w[k];cells.push(idx(r,c))}
+  ps.push({...choice,id:e.id,word:w,clue:e.clue,cells});
+ }
+ return {grid,ps};
+}
+function generate(){
+ let best={grid:Array(225).fill(""),ps:[]},template="balanced";
+ for(let i=0;i<3000;i++){let result=buildAttempt(template);if(result.ps.length>best.ps.length)best=result;if(best.ps.length===entries.length)break}
+ board=best.grid;placed=best.ps;missing=entries.filter(e=>!placed.some(p=>p.id===e.id));
+ let starts=[...new Set(placed.map(p=>p.cells[0]))].sort((a,b)=>a-b),numbers=new Map(starts.map((cell,i)=>[cell,i+1]));placed.forEach(p=>p.number=numbers.get(p.cells[0]));
+ active=placed[0]?.id||null;dir=placed[0]?.dir||"across";values=Array(225).fill("");completedSet.clear();wrongSeen.clear();mistakes=0;seconds=0;streak=0;bestStreak=0;
+}
+function renderGrid(){
+ let g=$("grid");g.innerHTML="";
+ let nums=new Map(placed.map(p=>[p.cells[0],p.number]));
+ for(let i=0;i<225;i++){
+  let cell=document.createElement("button");cell.type="button";cell.className="cell"+(!board[i]?" block":"");cell.dataset.index=i;cell.setAttribute("role","gridcell");
+  if(board[i]){cell.setAttribute("aria-label",`Fila ${Math.floor(i/15)+1}, columna ${i%15+1}`);if(nums.has(i)){let n=document.createElement("span");n.className="num";n.textContent=nums.get(i);cell.append(n)}let letter=document.createElement("span");letter.className="letter-content";letter.textContent=values[i];cell.append(letter);cell.addEventListener("click",()=>selectCell(i,true))}
+  else cell.tabIndex=-1;
+  g.append(cell);
+ }
+ paint();
+}
+function renderClues(){
+ for(let direction of ["across","down"]){
+  $(direction).innerHTML="";
+  placed.filter(p=>p.dir===direction).sort((a,b)=>a.number-b.number).forEach(p=>{
+   let b=document.createElement("button");b.className="clue"+(p.id===active?" active":"")+(completedSet.has(p.id)?" done":"");b.innerHTML="<strong>"+p.number+".</strong> "+escapeHTML(p.clue);b.onclick=()=>{if(mode==="game"&&completedSet.has(p.id))return;active=p.id;dir=p.dir;paint();renderClues();if(mode==="game")focusCell(nextEditable(p,-1,1)??p.cells[0])};$(direction).append(b);
+  });
+ }
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
+function paint(){
+ let p=placed.find(x=>x.id===active);
+ [...$("grid").children].forEach((el,i)=>{el.classList.toggle("related",!!p&&p.cells.includes(i));el.classList.toggle("selected",i===selected);el.classList.toggle("correct",mode==="game"&&placed.some(x=>completedSet.has(x.id)&&x.cells.includes(i)))});
+}
+function selectCell(i,toggle=false){
+ if(mode!=="game")return;
+ let available=placed.filter(p=>p.cells.includes(i)&&!completedSet.has(p.id));if(!available.length)return;
+ if(toggle&&selected===i&&available.length>1){let next=available.find(p=>p.dir!==dir);if(next){active=next.id;dir=next.dir}}
+ else{let preferred=available.find(p=>p.id===active)||available.find(p=>p.dir===dir)||available[0];active=preferred.id;dir=preferred.dir}
+ selected=i;paint();renderClues();focusCell(i);
+}
+function focusCell(i){selected=i;paint();if(mode==="game")$("grid").children[i]?.focus({preventScroll:true})}
+function locked(i){return placed.some(p=>completedSet.has(p.id)&&p.cells.includes(i))}
+function nextEditable(p,from,step){for(let k=from+step;k>=0&&k<p.cells.length;k+=step)if(!locked(p.cells[k]))return p.cells[k];return null}
+function typeLetter(raw){
+ if(mode!=="game"||selected<0)return;
+ let letter=normalize(raw).slice(-1);if(!letter)return;
+ let p=placed.find(x=>x.id===active);if(!p||completedSet.has(p.id))return;
+ if(locked(selected)){let next=nextEditable(p,p.cells.indexOf(selected)-1,1);if(next===null)return;focusCell(next)}
+ let at=p.cells.indexOf(selected);values[selected]=letter;refreshLetters();validate();
+ if(mode==="game"&&active===p.id){let next=nextEditable(p,at,1);if(next!==null)focusCell(next)}
+ $("letter-input").value="";
+}
+function erase(backward=false){if(mode!=="game"||selected<0)return;let p=placed.find(x=>x.id===active);if(!p||completedSet.has(p.id))return;let at=p.cells.indexOf(selected),target=selected;if(backward&&!values[target])target=nextEditable(p,at,-1);if(target===null||locked(target))return;values[target]="";refreshLetters();validate();if(backward)focusCell(target)}
+function refreshLetters(){[...$("grid").children].forEach((el,i)=>{let span=el.querySelector(".letter-content");if(span)span.textContent=values[i]||""})}
+const streakMessages=["¡Muy bien! ❤️","¡Racha x2! 🔥","¡Racha x3! 🔥 ¡Sigue así!","¡Racha x4! 🔥 ¡Excelente, mami!","¡Racha x5! 🔥 ¡Eres muy pro!","¡Racha x6! 🔥 ¡Papita pro!","¡Racha x7! 🔥 ¡Súper pro!","¡Racha x8! 🔥 ¡Híper pro!","¡Racha x9! 🔥 ¡Ultra pro!","¡Racha x10! 🔥 ¡Mega pro!","¡Racha x11! 🔥 ¡Giga pro!","¡Racha x12! 🔥 ¡Pro 99999%!","¡Racha x13! 🔥 ¡Pro hacker!","¡Racha x14! 🔥 ¡67 prooo!","¡Racha x15! 🔥 ¡DIOSAAAA! 👑❤️"];
+function showStreak(){let el=$("streak-message");el.textContent=streakMessages[Math.min(streak,15)-1];el.className="streak-message"+([5,10,15].includes(streak)?" special":"");void el.offsetWidth;el.style.animation="none";void el.offsetWidth;el.style.animation=""}
+function validate(){
+ let newly=[],incorrect=false;
+ for(let p of placed){
+  if(completedSet.has(p.id))continue;
+  let text=p.cells.map(i=>values[i]).join(""),full=p.cells.every(i=>!!values[i]),right=full&&text===p.word;
+  if(right){newly.push(p);completedSet.add(p.id);wrongSeen.delete(p.id)}
+  else if(full&&!wrongSeen.has(p.id)){wrongSeen.add(p.id);mistakes++;incorrect=true}
+  else if(!full)wrongSeen.delete(p.id);
+ }
+ if(incorrect){streak=0;$("streak-message").classList.add("hidden");flash("Esa palabra aún no es correcta. Puedes corregirla. ❤️")}
+ for(let p of newly){streak++;bestStreak=Math.max(bestStreak,streak);p.cells.forEach(i=>{let cell=$("grid").children[i];cell.classList.remove("pop");void cell.offsetWidth;cell.classList.add("pop")});showStreak();clearFlash()}
+ paint();renderClues();updateStats();
+ if(placed.length===15&&completedSet.size===15&&mode==="game"){finish();return}
+ if(newly.length&&mode==="game"){
+  let current=newly[newly.length-1],at=placed.indexOf(current),next=Array.from({length:placed.length},(_,i)=>placed[(at+1+i)%placed.length]).find(p=>!completedSet.has(p.id));
+  if(next){active=next.id;dir=next.dir;let first=nextEditable(next,-1,1);focusCell(first??next.cells[0]);renderClues()}
+ }
+}
+function updateStats(){
+ $("time").textContent=formatTime(seconds);$("completed").textContent=completedSet.size;$("pending").textContent=placed.length-completedSet.size;$("mistakes").textContent=mistakes;$("streak").textContent=streak;$("best-streak").textContent=bestStreak;
+ let pct=placed.length?Math.round(completedSet.size/placed.length*100):0;$("progress-text").textContent=pct+"% completado";$("progress-fill").style.width=pct+"%";
+}
+function formatTime(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function startGame(){
+ mode="game";seconds=0;mistakes=0;values=Array(225).fill("");completedSet.clear();wrongSeen.clear();streak=0;bestStreak=0;
+ $("streak-message").classList.add("hidden");clearInterval(timer);timer=setInterval(()=>{seconds++;updateStats()},1000);
+ selected=placed[0]?.cells[0]??-1;active=placed[0]?.id||null;dir=placed[0]?.dir||"across";
+ renderGrid();renderClues();updateStats();clearFlash();
+}
+function restart(){
+ clearInterval(timer);
+ let tries=0;do{generate();tries++}while(missing.length&&tries<20);
+ $("final-view").classList.add("hidden");$("app-view").classList.remove("hidden");
+ startGame();reportHeight();
+}
+function finish(){
+ clearInterval(timer);mode="finished";$("app-view").classList.add("hidden");$("final-view").classList.remove("hidden");
+ $("final-stats").textContent=`Tiempo total: ${formatTime(seconds)} · 15 palabras completadas · ${mistakes} errores · Mejor racha: ${bestStreak} · ${Math.round(15/(15+mistakes)*100)}% de aciertos`;
+ reportHeight();
+}
+$("play-again").onclick=restart;
+$("toggle-direction").onclick=()=>{let options=placed.filter(p=>p.cells.includes(selected)&&!completedSet.has(p.id)),next=options.find(p=>p.dir!==dir);if(next){active=next.id;dir=next.dir;paint();renderClues()}};
+$("erase").onclick=()=>erase();
+$("letter-input").addEventListener("input",e=>typeLetter(e.target.value));
+document.addEventListener("keydown",e=>{
+ if(mode!=="game"||(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)&&document.activeElement!==$("letter-input"))||(document.activeElement?.tagName==="BUTTON"&&!document.activeElement.classList.contains("cell")))return;
+ if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();erase(e.key==="Backspace");return}
+ if(e.key==="Enter"||e.key===" "){e.preventDefault();$("toggle-direction").click();return}
+ let moves={ArrowRight:["across",1],ArrowLeft:["across",-1],ArrowUp:["down",-1],ArrowDown:["down",1]};
+ if(moves[e.key]){e.preventDefault();let [direction,step]=moves[e.key],p=placed.find(x=>x.id===active),at=p?.cells.indexOf(selected);if(p&&p.dir===direction&&at+step>=0&&at+step<p.cells.length)focusCell(p.cells[at+step]);return}
+ if(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]$/.test(e.key)){e.preventDefault();typeLetter(e.key)}
+});
+/* Sin menú de clic derecho ni arrastre */
+["contextmenu","dragstart","copy","cut"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+
+/* Avisa a la página de afuera su altura para no tener scroll interno */
+function reportHeight(){
+ if(window.parent&&window.parent!==window)window.parent.postMessage({tipo:"juego-altura",alto:Math.ceil(document.documentElement.scrollHeight)},"*");
+}
+if("ResizeObserver" in window)new ResizeObserver(reportHeight).observe(document.body);
+window.addEventListener("load",reportHeight);
+window.addEventListener("resize",reportHeight);
+
+/* Arranque: el juego empieza solo (el diseño se genera al azar, siempre con las 15 palabras) */
+(function(){let tries=0;do{generate();tries++}while(missing.length&&tries<20);startGame();reportHeight()})();
+</script>
+</body>
+</html>
