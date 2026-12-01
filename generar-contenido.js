@@ -69,7 +69,7 @@ salida.dias = salida.dias.map((d) => {
   if (Number(d.dia) <= maximo) return d;
   return {
     dia: d.dia,
-    titulo: d.titulo,
+    titulo: "Sorpresa del día " + d.dia,
     subtitulo: "Disponible próximamente",
     forma: d.forma || "caja",
     tipo: "bloqueado",

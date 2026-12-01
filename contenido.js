@@ -61,7 +61,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 2,
-      "titulo": "Algo que quiero recordarte",
+      "titulo": "Sorpresa del día 2",
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
@@ -69,7 +69,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 3,
-      "titulo": "Un gran recuerdo",
+      "titulo": "Sorpresa del día 3",
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
@@ -77,7 +77,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 4,
-      "titulo": "Una canción para ti",
+      "titulo": "Sorpresa del día 4",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -85,7 +85,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 5,
-      "titulo": "Uno de nuestros momentos divertidos",
+      "titulo": "Sorpresa del día 5",
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
@@ -93,7 +93,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 6,
-      "titulo": "Una carta sin motivo",
+      "titulo": "Sorpresa del día 6",
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
@@ -101,7 +101,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 7,
-      "titulo": "Cien formas de decir te amo",
+      "titulo": "Sorpresa del día 7",
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
@@ -109,7 +109,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 8,
-      "titulo": "Algo que admiro de ti",
+      "titulo": "Sorpresa del día 8",
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
@@ -117,7 +117,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 9,
-      "titulo": "Más música para ti",
+      "titulo": "Sorpresa del día 9",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -125,7 +125,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 10,
-      "titulo": "Cosas que me recuerdan a ti",
+      "titulo": "Sorpresa del día 10",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -133,7 +133,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 11,
-      "titulo": "Mis pequeñas cosas favoritas de ti",
+      "titulo": "Sorpresa del día 11",
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
@@ -141,7 +141,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 12,
-      "titulo": "Un regalo virtual",
+      "titulo": "Sorpresa del día 12",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -149,7 +149,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 13,
-      "titulo": "Otra canción para ti",
+      "titulo": "Sorpresa del día 13",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -157,7 +157,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 14,
-      "titulo": "Si pudiera repetir un momento",
+      "titulo": "Sorpresa del día 14",
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
@@ -165,7 +165,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 15,
-      "titulo": "Un juego para nosotros",
+      "titulo": "Sorpresa del día 15",
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
@@ -173,7 +173,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 16,
-      "titulo": "Hoy quiero sacarte una sonrisa",
+      "titulo": "Sorpresa del día 16",
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
@@ -181,7 +181,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 17,
-      "titulo": "Nuestra pequeña galería",
+      "titulo": "Sorpresa del día 17",
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
@@ -189,7 +189,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 18,
-      "titulo": "Cosas que me gustaría vivir contigo",
+      "titulo": "Sorpresa del día 18",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
@@ -197,7 +197,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 19,
-      "titulo": "Algo que quiero agradecerte",
+      "titulo": "Sorpresa del día 19",
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
@@ -205,7 +205,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 20,
-      "titulo": "Pequeñas cosas que quisiera compartir contigo",
+      "titulo": "Sorpresa del día 20",
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
@@ -213,7 +213,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 21,
-      "titulo": "Un secreto entre nosotros",
+      "titulo": "Sorpresa del día 21",
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
@@ -221,7 +221,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 22,
-      "titulo": "Tengo algo preparado",
+      "titulo": "Sorpresa del día 22",
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
@@ -229,7 +229,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 23,
-      "titulo": "Mañana descubrirás algo",
+      "titulo": "Sorpresa del día 23",
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
@@ -237,7 +237,7 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 24,
-      "titulo": "Una invitación especial",
+      "titulo": "Sorpresa del día 24",
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",

@@ -2808,3 +2808,34 @@ body {
   object-fit: cover;
   background: rgba(214, 173, 101, .1);
 }
+
+/* ============================================================
+   PUERTAS: TEXTO DE LAS CARTAS
+   ============================================================ */
+
+/* Días bloqueados: sin título, solo se ve el número y el candado */
+.puerta.bloqueada .etiqueta {
+  display: none;
+}
+
+/* El título de cada carta, un poquito más arriba y sin invadir
+   la etiqueta de "ABIERTA ✓" ni la de "HOY · ÁBREME" */
+.puerta .etiqueta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 92%;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* En los sobres el 28% de margen estaba aplicado al número y al texto,
+   por eso el texto caía hasta el borde inferior. Ahora ese espacio pasa
+   debajo del texto: el número casi no se mueve y el título sube. */
+.forma-sobre .etiqueta {
+  margin-top: 4px;
+  margin-bottom: calc(28% + 2px);
+}

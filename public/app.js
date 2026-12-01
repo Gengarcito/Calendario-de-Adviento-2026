@@ -289,7 +289,7 @@
       btn.dataset.dia = n;
       btn.setAttribute(
         "aria-label",
-        "Día " + n + ": " + d.titulo + (bloqueada ? " (bloqueada)" : ""),
+        "Día " + n + (bloqueada ? ": bloqueada" : ": " + d.titulo),
       );
       btn.innerHTML =
         '<span class="forma forma-' +
