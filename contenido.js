@@ -61,11 +61,17 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 2,
-      "titulo": "Sorpresa del día 2",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Algo que quiero recordarte",
+      "subtitulo": "Porque nunca me cansare de decirtelo y repetirtelo",
       "forma": "adorno",
-      "tipo": "bloqueado",
-      "datos": {}
+      "tipo": "mensaje",
+      "datos": {
+        "parrafos": [
+          "Quiero recordarte que eres una personita muy especial, aunque a veces quizás tú misma no te des cuenta. Me gusta mucho tu forma de ser, tus ocurrencias, tus pequeñas locuras y esos detalles tuyos que te hacen ser tú. Quizás no siempre te lo digo, pero hay muchas cositas de ti que me gustan y que valoro muchísimo. Tu sonrisa, tu manera de expresarte y hasta esas pequeñas cosas que haces sin darte cuenta. Nunca olvides lo mucho que vales, lo capaz que eres y todo lo bonito que hay en ti. No necesitas ser perfecta ni tener siempre un buen día para seguir siendo alguien increíble. Y si algún día se te olvida todo eso, espero que puedas volver a leer esto y recordarlo."
+        ],
+        "firma": "Papita",
+        "archivo": "assets/video/dia-02.mp4"
+      }
     },
     {
       "dia": 3,

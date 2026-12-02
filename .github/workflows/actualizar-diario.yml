@@ -1,0 +1,39 @@
+name: Abrir la puerta del día
+
+# Se ejecuta a las 00:00 hora de Perú (05:00 UTC).
+# GitHub puede retrasar un par de minutos la ejecución.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generar el contenido del nuevo día
+        run: node generar-contenido.js
+
+      - name: Guardar y subir el cambio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contenido.js public/contenido.js
+          if git diff --cached --quiet; then
+            echo "No hay cambios para este día"
+          else
+            DIA=$(TZ=America/Lima date +%d)
+            git commit -m "Abrir sorpresa del día $DIA"
+            git push
+          fi
