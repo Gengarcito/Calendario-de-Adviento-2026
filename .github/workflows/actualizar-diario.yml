@@ -1,10 +1,15 @@
 name: Abrir la puerta del día
 
-# Se ejecuta a las 00:00 hora de Perú (05:00 UTC).
-# GitHub puede retrasar un par de minutos la ejecución.
+# GitHub pierde algunos cron exactos a la hora en punto, por eso se programa
+# en minutos impares y varias veces: el primero abre a las 00:03 hora de Perú
+# (05:03 UTC) y los demás son respaldo por si GitHub descarta alguno.
+# El trabajo solo hace commit cuando hay cambios, así que no se repite.
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "3 5 * * *"    # 00:03 Perú
+    - cron: "7 6 * * *"    # 01:07 Perú
+    - cron: "11 7 * * *"   # 02:11 Perú
+    - cron: "13 8 * * *"   # 03:13 Perú
   workflow_dispatch:
 
 permissions:
