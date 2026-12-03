@@ -75,11 +75,15 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 3,
-      "titulo": "Sorpresa del día 3",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Un gran recuerdo",
+      "subtitulo": "10/03/2024",
       "forma": "paquete",
-      "tipo": "bloqueado",
-      "datos": {}
+      "tipo": "foto",
+      "datos": {
+        "imagen": "assets/fotos/dia-03-primer-dia.jpg",
+        "pie": "Donde comenzo todo.",
+        "dedicatoria": "Recuerdo ese día en tu camita, porque fue donde comenzó todo. Nuestro primer beso, ese momento en el que sentí tantas cosas en un instante y en el que, sin darme cuenta, empezó algo muy bonito. Es un momento que se quedó guardado en mi memoria. Me gustó mucho poder compartir ese ratito contigo, conversar, saber un poquito más de ti, estar a tu lado y terminar abrazándonos. No sé si tú lo recuerdes de la misma manera, pero para mí fue muy bonito y especial. A veces son esos pequeños momentos los que terminan teniendo un significado enorme. Y este es uno de esos recuerdos que quería guardar aquí, porque siempre va a formar parte de nuestra historia."
+      }
     },
     {
       "dia": 4,
