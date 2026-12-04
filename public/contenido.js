@@ -119,398 +119,163 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 5,
-      "titulo": "Uno de nuestros momentos divertidos",
-      "subtitulo": "De los que se quedan guardados",
+      "titulo": "Sorpresa del día 5",
+      "subtitulo": "Disponible próximamente",
       "forma": "ventana",
-      "tipo": "anecdota",
-      "datos": {
-        "parrafos": [
-          "Estaba buscando alguna foto o video de esos momentos en los que la pasamos bien, nos reímos y parece que todo está perfecto, pero no encontré ninguno que pudiera poner.Y eso me hizo pensar en algo: muchos de los momentos más bonitos que hemos vivido no quedaron registrados en una fotografía ni en un video, simplemente los vivimos, sin preocuparnos por registrarlo, porque en ese instante lo único que importaba éramos tú y yo....Y con esto no quiero decir que no me gustaría tener fotos o videos de nuestras experiencias, al contrario, me encantaría guardar muchísimos de esos momentos, pero me di cuenta de que gran parte de los recuerdos más bonitos que tengo contigo solamente existen en mi memoria y espero que también en la tuya. No tengo una fotografía que pueda mostrarte ni un video que pueda reproducir, pero puedo cerrar los ojos y recordar lo bien que la pasábamos, nuestras risas, nuestras conversaciones y todas esas pequeñas cosas que hacíamos juntos, no hablo de un recuerdo en específico, sino de todos esos momentos en los que hacíamos algo tan sencillo que quizás para cualquier otra persona no significaría demasiado, pero que para mí terminaba convirtiéndose en algo especial simplemente porque lo estaba compartiendo contigo, mi amorcito. Creo que eso es lo bonito de nuestros recuerdos: que no todos necesitan quedar guardados en una galería para tener un lugar importante en nuestro corazón. Algunos simplemente se quedan con nosotros y yo tengo muchísimos así contigo."
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 6,
-      "titulo": "Una carta sin motivo",
-      "subtitulo": "Solo porque sí",
+      "titulo": "Sorpresa del día 6",
+      "subtitulo": "Disponible próximamente",
       "forma": "sobre",
-      "tipo": "carta",
-      "datos": {
-        "parrafos": [
-          "[Escribe aquí una carta romántica y personal. Puede empezar con: 'Hoy no hay una razón especial para escribirte, aparte de que te pensé...' ]",
-          "[Agrega los párrafos que quieras. La carta se muestra con una animación de escritura.]"
-        ],
-        "firma": "Papita"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 7,
-      "titulo": "Cien formas de decir te amo",
-      "subtitulo": "Toca cada una y escúchala",
+      "titulo": "Sorpresa del día 7",
+      "subtitulo": "Disponible próximamente",
       "forma": "paquete",
-      "tipo": "teamo",
-      "datos": {
-        "parrafos": [
-          "[Una nota corta antes del panel: por qué grabaste estos audios y qué quieres que sienta al escucharlos.]"
-        ],
-        "carpeta": "assets/audio/teamo/",
-        "extension": ".mp3",
-        "cantidad": 100,
-        "frases": [
-          "-Ingles-\nI love you",
-          "-Español-\nTe amo",
-          "-Francés-\nJe t'aime"
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 8,
-      "titulo": "Algo que admiro de ti",
-      "subtitulo": "Todo lo que veo cuando te miro",
+      "titulo": "Sorpresa del día 8",
+      "subtitulo": "Disponible próximamente",
       "forma": "adorno",
-      "tipo": "cualidades",
-      "datos": {
-        "items": [
-          "Tu ternura - Admiro ese lado dulce que tienes, esos pequeños gestos y detalles que salen de ti naturalmente y que pueden hacer que un momento sencillo se vuelva especial.",
-          "Tu espontaneidad - Admiro tus ocurrencias, tus comentarios inesperados y esas cosas que haces sin planearlas.",
-          "Tus ojos - Admiro tus ojos porque tienen algo que siempre consigue llamar mi atención. Me gusta mirarlos, perderme un ratito en ellos y encontrar en cada mirada una razón más para quedarme contemplándote. Son de esas cosas tuyas que difícilmente podría dejar de admirar. ",
-          "Tu nobleza - Admiro que tengas un corazón bonito y que detrás de tu carácter, exista ese lado sensible y cariñoso que te hace tan especial.",
-          "Tu manera de ser - Admiro cada pequeña parte de tu personalidad, desde tu carácter hasta tus ocurrencias más inesperadas. Me gusta que puedas ser dulce, divertida, seria o renegona, porque todas esas facetas por asi decirlo forman parte de ti. No quisiera admirar solamente tus mejores momentos, sino también esas pequeñas cosas que te hacen ser Liz."
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 9,
-      "titulo": "Más música para ti",
-      "subtitulo": "Canciones que me hacen pensar en ti",
+      "titulo": "Sorpresa del día 9",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "cancion",
-      "datos": {
-        "canciones": [
-          {
-            "titulo": "La carta",
-            "artista": "Jamby el Favo",
-            "portada": "assets/fotos/portada-cancion-04.jpg",
-            "archivo": "assets/audio/cancion-dia-07-01.mp3",
-            "porque": "No podía dejar fuera esta canción porque su título me hace pensar en todas esas cosas que a veces quisiera decirte y que no siempre encuentro la manera de expresar. Hay sentimientos, recuerdos y pensamientos que merecen ser compartidos, y esta canción me pareció una bonita forma de transmitir una parte de ellos. Si pudiera convertir algunas de mis palabras en una canción, quizás tendría un poquito de lo que quiero decirte con esta dedicatoria."
-          },
-          {
-            "titulo": "SIN SABER DONDE VAMOS",
-            "artista": "Darkiel",
-            "portada": "assets/fotos/portada-cancion-05.jpg",
-            "archivo": "assets/audio/cancion-dia-07-02.mp3",
-            "porque": "Quiero que conozcas esta canción porque me hace pensar en lo bonito que puede ser compartir el camino con alguien sin tener que conocer exactamente qué pasará después. A veces no tenemos todas las respuestas ni sabemos qué nos espera, pero creo que también hay algo especial en disfrutar el presente, valorar los momentos y permitirnos vivir nuevas experiencias. Me gusta la idea de seguir creando recuerdos contigo, sin necesidad de tenerlo todo planeado."
-          },
-          {
-            "titulo": "My Kind of Woman",
-            "artista": "Mac DeMarco",
-            "portada": "assets/fotos/portada-cancion-06.jpg",
-            "archivo": "assets/audio/cancion-dia-07-03.mp3",
-            "porque": "Una de las razones por las que esta canción está aquí es porque su título obviamente me hace pensar inmediatamente en ti. Me gusta esa manera en la que una persona puede convertirse en alguien especial sin necesidad de hacer demasiado, simplemente siendo ella misma. Tiene una melodía que transmite una sensación muy bonita y tranquila, y quería dedicarte algo que representara esa admiración y ese cariño que siento cuando pienso en ti. Para mí, tienes muchas de esas cosas que hacen que seas mi tipo de persona, eres mi todo."
-          }
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 10,
-      "titulo": "Cosas que me recuerdan a ti",
-      "subtitulo": "Apareces en todas partes",
+      "titulo": "Sorpresa del día 10",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "detalles",
-      "datos": {
-        "items": [
-          {
-            "icono": "♫",
-            "titulo": "[Canción]",
-            "texto": "[Por qué te recuerda a ella]"
-          },
-          {
-            "icono": "☕",
-            "titulo": "[Objeto o lugar]",
-            "texto": "[Por qué te recuerda a ella]"
-          },
-          {
-            "icono": "✦",
-            "titulo": "[Situación]",
-            "texto": "[Por qué te recuerda a ella]"
-          },
-          {
-            "icono": "❧",
-            "titulo": "[Detalle pequeño]",
-            "texto": "[Por qué te recuerda a ella]"
-          }
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 11,
-      "titulo": "Mis pequeñas cosas favoritas de ti",
-      "subtitulo": "Los detalles que más me gustan",
+      "titulo": "Sorpresa del día 11",
+      "subtitulo": "Disponible próximamente",
       "forma": "ventana",
-      "tipo": "tarjetas",
-      "datos": {
-        "items": [
-          {
-            "simbolo": "✦",
-            "titulo": "[Detalle 1]",
-            "texto": "[Descripción corta]"
-          },
-          {
-            "simbolo": "❧",
-            "titulo": "[Detalle 2]",
-            "texto": "[Descripción corta]"
-          },
-          {
-            "simbolo": "♡",
-            "titulo": "[Detalle 3]",
-            "texto": "[Descripción corta]"
-          },
-          {
-            "simbolo": "✧",
-            "titulo": "[Detalle 4]",
-            "texto": "[Descripción corta]"
-          },
-          {
-            "simbolo": "☾",
-            "titulo": "[Detalle 5]",
-            "texto": "[Descripción corta]"
-          },
-          {
-            "simbolo": "✿",
-            "titulo": "[Detalle 6]",
-            "texto": "[Descripción corta]"
-          }
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 12,
-      "titulo": "Un regalo virtual",
-      "subtitulo": "Ábrelo con cuidado",
+      "titulo": "Sorpresa del día 12",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "regalo",
-      "datos": {
-        "texto": "[Describe aquí el regalo digital y escribe la dedicatoria que lo acompaña.]",
-        "imagen": "assets/fotos/regalo-dia-12.jpg"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 13,
-      "titulo": "Otras canciones para ti",
-      "subtitulo": "Te las dedico",
+      "titulo": "Sorpresa del día 13",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "cancion",
-      "datos": {
-        "canciones": [
-          {
-            "titulo": "Emociones",
-            "artista": "Hades66",
-            "portada": "assets/fotos/portada-cancion-07.jpg",
-            "archivo": "assets/audio/cancion-dia-13-01.mp3",
-            "porque": "Como no iba a poner esta canción, una canción que siempre quise dedicar y cada que la escucho pienso en ti mi vida. A veces hay sentimientos que son difíciles de explicar con palabras, pero que se hacen presentes en cada recuerdo, pensamiento y momento compartido. Quise incluirla porque hay cosas que siento y que quizás no siempre sé expresar de la mejor manera, pero que tienen un lugar muy especial dentro de mí."
-          },
-          {
-            "titulo": "Enigmática",
-            "artista": "MALDITO ANTISOCIAL",
-            "portada": "assets/fotos/portada-cancion-08.jpg",
-            "archivo": "assets/audio/cancion-dia-13-02.mp3",
-            "porque": "Elegí esta canción porque de alguna manera, me recuerda a ti. A esa forma tan especial que tienes de llamar mi atención, a lo mucho que me gusta observarte y a todos esos pequeños detalles que te hacen ser tú. Me gusta especialmente porque transmite esa sensación de querer quedarme un ratito más contigo, de disfrutar tu compañía y de no querer que ciertos momentos terminen. Para mí tienes algo que no sé explicar del todo, algo que simplemente te hace especial."
-          },
-          {
-            "titulo": "YOKO",
-            "artista": "Alvaro Diaz",
-            "portada": "assets/fotos/portada-cancion-09.jpg",
-            "archivo": "assets/audio/cancion-dia-13-03.mp3",
-            "porque": "Te dedicaría esta canción porque tiene ese estilo y esa vibra que me hacen pensar en ti. Me gusta la idea de dedicarte una canción que me recuerde a tu esencia, a lo mucho que puedes llamar mi atención y a esa sensación de querer compartir momentos contigo, de querer todo contigo mi niña. Además, tiene algo especial que hace que quiera relacionarla contigo cada vez que la escucho."
-          }
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 14,
-      "titulo": "Si pudiera repetir un momento",
-      "subtitulo": "Volvería a vivirlo contigo",
+      "titulo": "Sorpresa del día 14",
+      "subtitulo": "Disponible próximamente",
       "forma": "adorno",
-      "tipo": "mensaje",
-      "datos": {
-        "parrafos": [
-          "[Escribe el recuerdo que te gustaría volver a vivir y la razón por la que lo elegirías.]"
-        ],
-        "firma": "[Tu nombre]"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 15,
-      "titulo": "Un juego para nosotros",
-      "subtitulo": "Quince palabras, muchos recuerdos",
+      "titulo": "Sorpresa del día 15",
+      "subtitulo": "Disponible próximamente",
       "forma": "sobre",
-      "tipo": "juego",
-      "datos": {
-        "archivo": "assets/juegos/crucigrama.html",
-        "parrafos": []
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 16,
-      "titulo": "Hoy quiero sacarte una sonrisa",
-      "subtitulo": "Es todo lo que pido",
+      "titulo": "Sorpresa del día 16",
+      "subtitulo": "Disponible próximamente",
       "forma": "ventana",
-      "tipo": "video",
-      "datos": {
-        "titulo": "Un video para ti",
-        "archivo": "assets/video/char.mp4",
-        "parrafos": [
-          "[Escribe aquí la nota divertida, el chiste, o el detalle gracioso que la hará sonreír.]"
-        ],
-        "imagen": "assets/fotos/dia-16-sonrisa.jpg"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 17,
-      "titulo": "Nuestra pequeña galería",
-      "subtitulo": "Algunas fotos que guardo con cariño",
+      "titulo": "Sorpresa del día 17",
+      "subtitulo": "Disponible próximamente",
       "forma": "paquete",
-      "tipo": "galeria",
-      "datos": {
-        "imagenes": [
-          {
-            "imagen": "assets/fotos/galeria-01.jpg",
-            "pie": "[Descripción de la foto 1]"
-          },
-          {
-            "imagen": "assets/fotos/galeria-02.jpg",
-            "pie": "[Descripción de la foto 2]"
-          },
-          {
-            "imagen": "assets/fotos/galeria-03.jpg",
-            "pie": "[Descripción de la foto 3]"
-          },
-          {
-            "imagen": "assets/fotos/galeria-04.jpg",
-            "pie": "[Descripción de la foto 4]"
-          }
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 18,
-      "titulo": "Cosas que me gustaría vivir contigo",
-      "subtitulo": "Lo que viene",
+      "titulo": "Sorpresa del día 18",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "planes",
-      "datos": {
-        "parrafos": [
-          "[Escribe aquí un mensaje sobre el futuro que imaginas con ella.]"
-        ],
-        "items": [
-          "[Experiencia 1 que te gustaría compartir]",
-          "[Experiencia 2 que te gustaría compartir]",
-          "[Experiencia 3 que te gustaría compartir]",
-          "[Experiencia 4 que te gustaría compartir]"
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 19,
-      "titulo": "Algo que quiero agradecerte",
-      "subtitulo": "Gracias, simplemente gracias",
+      "titulo": "Sorpresa del día 19",
+      "subtitulo": "Disponible próximamente",
       "forma": "sobre",
-      "tipo": "carta",
-      "datos": {
-        "parrafos": [
-          "[Escribe una carta de agradecimiento por los momentos compartidos y los detalles que más valoras.]",
-          "[Puedes mencionar cómo te ha cambiado los días el hecho de conocerla.]"
-        ],
-        "firma": "[Tu nombre]"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 20,
-      "titulo": "Pequeñas cosas que quisiera compartir contigo",
-      "subtitulo": "Lo sencillo también es todo",
+      "titulo": "Sorpresa del día 20",
+      "subtitulo": "Disponible próximamente",
       "forma": "ventana",
-      "tipo": "planes",
-      "datos": {
-        "parrafos": [
-          "[Escribe aquí por qué los planes sencillos son tus favoritos cuando están con ella.]"
-        ],
-        "items": [
-          "[Plan sencillo 1: caminar sin rumbo]",
-          "[Plan sencillo 2: cocinar juntos]",
-          "[Plan sencillo 3: ver películas en casa]",
-          "[Plan sencillo 4: despertar sin prisa]"
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 21,
-      "titulo": "Un secreto entre nosotros",
-      "subtitulo": "Solo para ti",
+      "titulo": "Sorpresa del día 21",
+      "subtitulo": "Disponible próximamente",
       "forma": "sobre",
-      "tipo": "secreto",
-      "datos": {
-        "texto": "[Escribe aquí el mensaje secreto: algo que nunca le hayas dicho y quieras guardar entre los dos.]",
-        "firma": "[Tu nombre]"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 22,
-      "titulo": "Tengo algo preparado",
-      "subtitulo": "Una pista para ti",
+      "titulo": "Sorpresa del día 22",
+      "subtitulo": "Disponible próximamente",
       "forma": "paquete",
-      "tipo": "pista",
-      "datos": {
-        "imagen": "assets/fotos/dia-22-pista.jpg",
-        "texto": "[Escribe la pista visual y el mensaje que anticipen la sorpresa del día 24.]"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 23,
-      "titulo": "Mañana descubrirás algo",
-      "subtitulo": "La última noche de espera",
+      "titulo": "Sorpresa del día 23",
+      "subtitulo": "Disponible próximamente",
       "forma": "adorno",
-      "tipo": "cuenta",
-      "datos": {
-        "texto": "[Escribe una nota especial para la víspera. Mañana se revela la invitación.]",
-        "fechaObjetivo": "2026-12-23T00:00:00-05:00"
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     },
     {
       "dia": 24,
-      "titulo": "Una invitación especial",
-      "subtitulo": "El gran cierre",
+      "titulo": "Sorpresa del día 24",
+      "subtitulo": "Disponible próximamente",
       "forma": "caja",
-      "tipo": "invitacion",
-      "datos": {
-        "imagen": "assets/fotos/sheraton-lima.jpg",
-        "fecha": "##/01/2027",
-        "hora": "1:00 pm",
-        "lugar": "Sheraton Lima",
-        "dedicatoria": "Llegamos al último día de este pequeño calendario y quería que termináramos esta aventura con algo especial. Elegí este lugar porque quiero compartir contigo un momento bonito, disfrutar de tu compañía, conversar, reírnos y me gustaría que disfrutáramos de una experiencia diferente, lejos de la rutina y con la oportunidad de crear un recuerdo bonito juntos.",
-        "detalles": [
-          "Vestimenta: Elegante. Ponte bien hermosa, mi vida, quiero que esta ocasión sea tan especial como tú.",
-          "Punto de encuentro: Hotel Sheraton.",
-          "Invitación: Esta vez yo me encargo de la sorpresa. Tú solo ven con muchas ganas de pasar un bonito momento conmigo."
-        ],
-        "lugares": [
-          {
-            "nombre": "Larcomar",
-            "hora": "[Hora en Larcomar]",
-            "nota": "[Qué haremos allí]"
-          },
-          {
-            "nombre": "Sheraton Lima",
-            "hora": "1:00 pm",
-            "nota": ""
-          }
-        ],
-        "ninos": {
-          "titulo": "Los niños también te saludan",
-          "saludo": "assets/video/ninos-saludando.mp4",
-          "juntos": "assets/fotos/ninos-juntos.jpg",
-          "texto": "[Un mensajito de los niños, si quieres.]"
-        }
-      }
+      "tipo": "bloqueado",
+      "datos": {}
     }
   ]
 };

@@ -47,19 +47,18 @@
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
-  // aca aver
   function diasDesbloqueados() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 11)) return 0;
-    if (f.anio > ANIO || f.mes > 11) return 24;
+    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 12)) return 0;
+    if (f.anio > ANIO || f.mes > 12) return 24;
     return Math.max(0, Math.min(24, f.dia));
   }
 
   function diaActual() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    return f.anio === ANIO && f.mes === 11 ? f.dia : null;
+    return f.anio === ANIO && f.mes === 12 ? f.dia : null;
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
