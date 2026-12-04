@@ -47,19 +47,19 @@
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
-
+  // aca aver
   function diasDesbloqueados() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 12)) return 0;
-    if (f.anio > ANIO || f.mes > 12) return 24;
+    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 11)) return 0;
+    if (f.anio > ANIO || f.mes > 11) return 24;
     return Math.max(0, Math.min(24, f.dia));
   }
 
   function diaActual() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    return f.anio === ANIO && f.mes === 12 ? f.dia : null;
+    return f.anio === ANIO && f.mes === 11 ? f.dia : null;
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
@@ -74,9 +74,7 @@
     const guardado = JSON.parse(localStorage.getItem(LS_PROGRESO) || "[]");
     if (Array.isArray(guardado))
       descubiertas = new Set(
-        guardado.filter(
-          (n) => n >= 1 && n <= 24 && n <= diasDesbloqueados(),
-        ),
+        guardado.filter((n) => n >= 1 && n <= 24 && n <= diasDesbloqueados()),
       );
   } catch (e) {
     descubiertas = new Set();
@@ -183,19 +181,31 @@
      4. Árbol de luces
      --------------------------------------------------------- */
   const COORD_LUCES = [
-  [100, 30],
-  [91, 48], [109, 48],
-  [83, 66], [100, 66], [117, 66],
-  [79, 76], [121, 76],
-  [85, 92], [115, 92],
-  [100, 102],
-  [77, 108], [123, 108],
-  [100, 118],
-  [70, 121], [130, 121],
-  [80, 144], [120, 144],
-  [65, 160], [100, 160], [135, 160],
-  [57, 173], [100, 176], [143, 173]
-];
+    [100, 30],
+    [91, 48],
+    [109, 48],
+    [83, 66],
+    [100, 66],
+    [117, 66],
+    [79, 76],
+    [121, 76],
+    [85, 92],
+    [115, 92],
+    [100, 102],
+    [77, 108],
+    [123, 108],
+    [100, 118],
+    [70, 121],
+    [130, 121],
+    [80, 144],
+    [120, 144],
+    [65, 160],
+    [100, 160],
+    [135, 160],
+    [57, 173],
+    [100, 176],
+    [143, 173],
+  ];
   let lucesArbol = [];
 
   function crearArbol() {
@@ -225,7 +235,7 @@
     $("progreso-porcentaje").textContent = pct + " %";
     $("progreso-barra").style.width = pct + "%";
     $("leyenda-arbol").textContent =
-      total === 24 ? "Toca la estrella ✦" : total + " luces encendidas";
+      total === 24 ? "" : total + " luces encendidas";
     $("barra-nota").textContent =
       total === 24
         ? "Calendario completo. Gracias por recorrerlo conmigo. ✦"
@@ -380,7 +390,7 @@
     return (
       '<div class="video-marco" id="video-marco">' +
       '<video id="video-dia" class="video-fijo" playsinline preload="auto" ' +
-      'disablepictureinpicture disableremoteplayback ' +
+      "disablepictureinpicture disableremoteplayback " +
       'controlslist="nodownload noplaybackrate nofullscreen" tabindex="-1"></video>' +
       '<button class="video-toca" id="video-toca" hidden>▶ Toca para ver el video</button>' +
       '<div class="video-pendiente" id="video-pendiente" hidden>[Video pendiente: ' +
@@ -390,15 +400,33 @@
     );
   }
 
+
+
+
+  function formatoTiempo(seg) {
+    if (!isFinite(seg) || seg < 0) seg = 0;
+    const m = Math.floor(seg / 60);
+    const s = Math.floor(seg % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+
+
+
+
+  //arriba pondre lo nueveo
   function reproductorCancion(c) {
     return (
       '<div class="cancion-bloque">' +
       '<div class="reproductor" data-audio="' +
       esc(c.archivo || "") +
       '">' +
-      '<div class="portada-cancion">' +
-      (c.portada ? imgTag(c.portada, "Portada", "portada-cancion") : "") +
-      "♫</div>" +
+      '<div class="disco-wrap">' +
+      '<div class="disco-pos"><div class="disco"></div></div>' +
+      '<div class="disco-portada">' +
+      (c.portada ? imgTag(c.portada, "Portada", "disco-img") : "") +
+      '<span class="disco-nota">♫</span></div>' +
+      "</div>" +
       '<button class="btn-play" aria-label="Reproducir">▶</button>' +
       '<div class="info-pista"><b>' +
       esc(c.titulo || "[Nombre de la canción]") +
@@ -407,6 +435,7 @@
       esc(c.artista || "[Artista]") +
       "</span></div>" +
       '<input type="range" class="progreso-audio" min="0" max="100" value="0" aria-label="Progreso">' +
+      '<div class="tiempo-audio"><span class="t-actual">0:00</span><span class="t-total">0:00</span></div>' +
       "</div>" +
       (c.porque ? '<p class="audio-nota">' + esc(c.porque) + "</p>" : "") +
       "</div>"
@@ -452,7 +481,9 @@
 
   function base(d, contenido, esFinal) {
     return (
-      '<div class="tarjeta-sorpresa">' +
+      '<div class="tarjeta-sorpresa' +
+      (d.tipo === "juego" ? " es-juego" : "") +
+      '">' +
       '<div class="etiqueta-dia">Día ' +
       d.dia +
       " de 24</div>" +
@@ -539,6 +570,7 @@
             "</b>" +
             "<span>Grabado para ti</span></div>" +
             '<input type="range" class="progreso-audio" min="0" max="100" value="0" aria-label="Progreso">' +
+                  '<div class="tiempo-audio"><span class="t-actual">0:00</span><span class="t-total">0:00</span></div>' +
             "</div>",
         );
 
@@ -699,7 +731,7 @@
           d,
           parrafos(x.texto ? [x.texto] : []) +
             '<div class="cuenta" id="cuenta" data-objetivo="' +
-            esc(x.fechaObjetivo || "2026-12-24T00:00:00-05:00") +
+            esc(x.fechaObjetivo || "2026-12-23T00:00:00-05:00") +
             '">' +
             ["días", "horas", "min", "seg"]
               .map(
@@ -794,20 +826,49 @@
       case "teamo": {
         const total = Number(x.cantidad) || 100;
         const frases = Array.isArray(x.frases) ? x.frases : [];
+        /* Cada botón se edita en fuente/contenido-completo.js:
+           frases[i] = "-Ingles-\nI love you"  (o { idioma, texto, audio }) */
+        const fraseDe = (i) => {
+          const f = frases[i];
+          if (f && typeof f === "object")
+            return (
+              (f.idioma ? "-" + f.idioma + "-\n" : "") +
+              (f.texto || "Te amo")
+            );
+          return f || "Te amo";
+        };
+        const audioDe = (num) => {
+          const f = frases[num - 1];
+          if (f && typeof f === "object" && f.audio) return f.audio;
+          return (
+            (x.carpeta || "assets/audio/teamo/") +
+            "audioteamo" +
+            num +
+            (x.extension || ".mp3")
+          );
+        };
         const casillas = Array.from(
           { length: total },
-          (_, i) =>
-            '<button class="teamo-btn" data-i="' +
-            (i + 1) +
-            '" aria-label="Te amo número ' +
-            (i + 1) +
-            '">' +
-            '<span class="teamo-num">' +
-            (i + 1) +
-            "</span>" +
-            '<span class="teamo-txt">' +
-            esc(frases[i] || "Te amo") +
-            "</span></button>",
+          (_, i) => {
+            const texto = fraseDe(i);
+            return (
+              '<button class="teamo-btn" data-i="' +
+              (i + 1) +
+              '" data-audio="' +
+              esc(audioDe(i + 1)) +
+              '" aria-label="' +
+              esc(
+                "Te amo número " + (i + 1) + ": " + texto.replace(/\n/g, " "),
+              ) +
+              '">' +
+              '<span class="teamo-num">' +
+              (i + 1) +
+              "</span>" +
+              '<span class="teamo-txt">' +
+              esc(texto) +
+              "</span></button>"
+            );
+          },
         ).join("");
         return base(
           d,
@@ -870,6 +931,8 @@
       const src = rep.dataset.audio;
       const btn = rep.querySelector(".btn-play");
       const range = rep.querySelector(".progreso-audio");
+            const tActual = rep.querySelector(".t-actual");
+      const tTotal = rep.querySelector(".t-total");
       if (!src) {
         btn.disabled = true;
         btn.title = "Audio pendiente";
@@ -885,14 +948,28 @@
           if (otro !== a) otro.pause();
         });
         btn.textContent = "❚❚";
+        rep.classList.add("sonando"); /* el disco gira */
       });
-      a.addEventListener("pause", () => (btn.textContent = "▶"));
-      a.addEventListener("ended", () => (btn.textContent = "▶"));
+      a.addEventListener("pause", () => {
+        btn.textContent = "▶";
+        rep.classList.remove("sonando"); /* el disco se detiene */
+      });
+      a.addEventListener("ended", () => {
+        btn.textContent = "▶";
+        rep.classList.remove("sonando");
+      });
+            a.addEventListener("loadedmetadata", () => {
+        if (tTotal) tTotal.textContent = formatoTiempo(a.duration);
+      });
       a.addEventListener("timeupdate", () => {
         if (a.duration) range.value = (a.currentTime / a.duration) * 100;
+        if (tActual) tActual.textContent = formatoTiempo(a.currentTime);
       });
       range.addEventListener("input", () => {
-        if (a.duration) a.currentTime = (range.value / 100) * a.duration;
+        if (a.duration) {
+          a.currentTime = (range.value / 100) * a.duration;
+          if (tActual) tActual.textContent = formatoTiempo(a.currentTime);
+        }
       });
       audioSorpresa.push(a);
     });
@@ -936,7 +1013,7 @@
       const toca = $("video-toca");
       let n = 0;
       let reprodujo = false;
-      
+
       /* por defecto se repite; para que no se repita: repetir: false */
       const repetir = !(d.datos && d.datos.repetir === false);
       const fallback = () => {
@@ -946,14 +1023,16 @@
       if (!lista.length) fallback();
       else {
         registrarMedio(vid);
-        if (lista.length === 1 && repetir) vid.loop = true; /* repetición sin corte */
-        
+        if (lista.length === 1 && repetir)
+          vid.loop = true; /* repetición sin corte */
+
         const reproducir = () => {
           vid.src = lista[n];
           const p = vid.play();
           if (p && p.catch)
             p.catch(() => {
-              if (toca) toca.hidden = false; /* el navegador bloqueó el autoplay */
+              if (toca)
+                toca.hidden = false; /* el navegador bloqueó el autoplay */
             });
         };
         vid.addEventListener("playing", () => {
@@ -998,11 +1077,14 @@
     if (panel) {
       const x = d.datos || {};
       const total = Number(x.cantidad) || 100;
-      const ruta = (num) =>
+      /* Cada botón lleva su propio audio: audioteamo1.mp3, audioteamo2.mp3...
+         o el que indiques en el campo "audio" de esa frase. */
+      const ruta = (b) =>
+        b.dataset.audio ||
         (x.carpeta || "assets/audio/teamo/") +
-        (x.prefijo || "teamo-") +
-        String(num).padStart(3, "0") +
-        (x.extension || ".mp3");
+          "audioteamo" +
+          Number(b.dataset.i) +
+          (x.extension || ".mp3");
       const LS_TEAMO = "diciembre_contigo_teamo_v1";
       let oidos = new Set();
       try {
@@ -1046,7 +1128,7 @@
         actual = b;
         quitarSonando();
         b.classList.add("sonando");
-        a.src = ruta(num);
+        a.src = ruta(b);
         a.currentTime = 0;
         a.play()
           .then(() => {
@@ -1157,17 +1239,17 @@
   /* ---------------------------------------------------------
      7. Navegación entre pantallas
      --------------------------------------------------------- */
- function mostrar(id) {
-  document
-    .querySelectorAll(".pantalla")
-    .forEach((p) => p.classList.toggle("activa", p.id === id));
+  function mostrar(id) {
+    document
+      .querySelectorAll(".pantalla")
+      .forEach((p) => p.classList.toggle("activa", p.id === id));
 
-  /* Solo corre el video de fondo de la pantalla visible */
-  document.querySelectorAll(".fondo-video, .fondo-video-cal").forEach((v) => {
-    if (v.closest(".pantalla").id === id) v.play().catch(() => {});
-    else v.pause();
-  });
-} 
+    /* Solo corre el video de fondo de la pantalla visible */
+    document.querySelectorAll(".fondo-video, .fondo-video-cal").forEach((v) => {
+      if (v.closest(".pantalla").id === id) v.play().catch(() => {});
+      else v.pause();
+    });
+  }
   /* ---------------------------------------------------------
      8. Música ambiental
      --------------------------------------------------------- */
@@ -1236,7 +1318,9 @@
   function efectoClic() {
     const C = CFG.clic || {};
     const emojis =
-      C.emojis && C.emojis.length ? C.emojis : ["💖", "✨", "🐧", "🎄", "❄️", "🎁"];
+      C.emojis && C.emojis.length
+        ? C.emojis
+        : ["💖", "✨", "🐧", "🎄", "❄️", "🎁"];
     const imagenes = C.imagenes || [
       "assets/fotos/clic-01.png",
       "assets/fotos/clic-02.png",
@@ -1267,76 +1351,72 @@
     });
   }
 
+  /* Música al abrir la página + pantalla completa */
+  function arranqueAutomatico() {
+    let hecho = false;
 
+    const pantallaCompleta = () => {
+      const el = document.documentElement;
+      const pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (pedir && !document.fullscreenElement) {
+        try {
+          const p = pedir.call(el);
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
+      }
+    };
 
+    const iniciarMusica = () => {
+      if (!CFG.musicaAmbiental) return Promise.resolve();
+      return musica.play().then(() => {
+        prefMusica.activo = true;
+        aplicarMusica();
+        guardarMusica();
+      });
+    };
 
+    const eventos = ["pointerdown", "keydown", "touchstart"];
+    const alPrimerGesto = (e) => {
+      if (hecho) return;
+      hecho = true;
+      eventos.forEach((ev) => document.removeEventListener(ev, alPrimerGesto));
+      pantallaCompleta();
+      const enWidget = e.target.closest && e.target.closest(".widget-musica");
+      if (musica.paused && !enWidget) iniciarMusica().catch(() => {});
+    };
 
-/* Música al abrir la página + pantalla completa */
-function arranqueAutomatico() {
-  let hecho = false;
+    iniciarMusica().catch(() => {}); // intento al cargar
+    eventos.forEach((ev) => document.addEventListener(ev, alPrimerGesto));
+  }
 
-  const pantallaCompleta = () => {
-    const el = document.documentElement;
-    const pedir = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (pedir && !document.fullscreenElement) {
-      try { const p = pedir.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-    }
-  };
+  /* Fondos de video aleatorios (distinto en cada visita) */
+  function fondosAleatorios() {
+    const F = CFG.fondos || {};
 
-  const iniciarMusica = () => {
-    if (!CFG.musicaAmbiental) return Promise.resolve();
-    return musica.play().then(() => {
-      prefMusica.activo = true;
-      aplicarMusica(); guardarMusica();
-    });
-  };
+    const poner = (id, lista) => {
+      const v = $(id);
+      if (!v || !lista || !lista.length) return;
 
-  const eventos = ["pointerdown", "keydown", "touchstart"];
-  const alPrimerGesto = (e) => {
-    if (hecho) return;
-    hecho = true;
-    eventos.forEach(ev => document.removeEventListener(ev, alPrimerGesto));
-    pantallaCompleta();
-    const enWidget = e.target.closest && e.target.closest(".widget-musica");
-    if (musica.paused && !enWidget) iniciarMusica().catch(() => {});
-  };
+      const clave = "diciembre_contigo_fondo_" + id;
+      let ultimo = null;
+      try {
+        ultimo = localStorage.getItem(clave);
+      } catch (e) {}
 
-  iniciarMusica().catch(() => {});   // intento al cargar
-  eventos.forEach(ev => document.addEventListener(ev, alPrimerGesto));
-}
+      let opciones = lista.filter((x) => x !== ultimo);
+      if (!opciones.length) opciones = lista;
+      const elegido = opciones[Math.floor(Math.random() * opciones.length)];
 
+      try {
+        localStorage.setItem(clave, elegido);
+      } catch (e) {}
+      v.src = elegido;
+      v.play().catch(() => {});
+    };
 
-
-
-/* Fondos de video aleatorios (distinto en cada visita) */
-function fondosAleatorios() {
-  const F = CFG.fondos || {};
-
-  const poner = (id, lista) => {
-    const v = $(id);
-    if (!v || !lista || !lista.length) return;
-
-    const clave = "diciembre_contigo_fondo_" + id;
-    let ultimo = null;
-    try { ultimo = localStorage.getItem(clave); } catch (e) {}
-
-    let opciones = lista.filter(x => x !== ultimo);
-    if (!opciones.length) opciones = lista;
-    const elegido = opciones[Math.floor(Math.random() * opciones.length)];
-
-    try { localStorage.setItem(clave, elegido); } catch (e) {}
-    v.src = elegido;
-    v.play().catch(() => {});
-  };
-
-  poner("fondo-portada", F.portada);
-  poner("fondo-cal", F.calendario);
-}
-
-
-
-
-
+    poner("fondo-portada", F.portada);
+    poner("fondo-cal", F.calendario);
+  }
 
   /* ---------------------------------------------------------
      9. Arranque
@@ -1471,41 +1551,69 @@ function fondosAleatorios() {
 (function () {
   function iniciar() {
     const D = window.DICIEMBRE_CONTIGO;
-    const lista = (D && D.configuracion && D.configuracion.fondos && D.configuracion.fondos.portada) || [];
+    const lista =
+      (D &&
+        D.configuracion &&
+        D.configuracion.fondos &&
+        D.configuracion.fondos.portada) ||
+      [];
     const cont = document.querySelector(".portada-fondo");
     const portada = document.getElementById("pantalla-portada");
-    if (!cont || !lista.length) { console.warn("Fondo: falta .portada-fondo o la lista"); return; }
+    if (!cont || !lista.length) {
+      console.warn("Fondo: falta .portada-fondo o la lista");
+      return;
+    }
 
     /* limpia cualquier video viejo o duplicado */
     cont.querySelectorAll("video").forEach((v) => v.remove());
 
     const crear = () => {
       const v = document.createElement("video");
-      v.muted = true; v.playsInline = true; v.preload = "auto";
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("muted", "");
+      v.setAttribute("playsinline", "");
       Object.assign(v.style, {
-        position: "absolute", inset: "0", width: "100%", height: "100%",
-        objectFit: "cover", opacity: "0", transition: "opacity .8s ease"
+        position: "absolute",
+        inset: "0",
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        opacity: "0",
+        transition: "opacity .8s ease",
       });
       cont.appendChild(v);
       return v;
     };
 
     const n = lista.length;
-    let actual = crear(), siguiente = crear();
+    let actual = crear(),
+      siguiente = crear();
 
     /* primero al azar, distinto al de la última visita */
     const clave = "diciembre_contigo_fondo_portada";
     let ultimo = -1;
-    try { ultimo = Number(localStorage.getItem(clave)); } catch (e) {}
+    try {
+      ultimo = Number(localStorage.getItem(clave));
+    } catch (e) {}
     let idx = 0;
-    if (n > 1) { do { idx = Math.floor(Math.random() * n); } while (idx === ultimo); }
-    try { localStorage.setItem(clave, String(idx)); } catch (e) {}
+    if (n > 1) {
+      do {
+        idx = Math.floor(Math.random() * n);
+      } while (idx === ultimo);
+    }
+    try {
+      localStorage.setItem(clave, String(idx));
+    } catch (e) {}
 
-    const preparar = (v, i) => { v.src = lista[i]; v.load(); };
+    const preparar = (v, i) => {
+      v.src = lista[i];
+      v.load();
+    };
 
     console.log("Fondo de portada: empieza con", lista[idx]);
-    actual.loop = (n === 1);
+    actual.loop = n === 1;
     preparar(actual, idx);
     actual.style.opacity = "1";
     actual.play().catch(() => {});
@@ -1518,24 +1626,31 @@ function fondosAleatorios() {
       const proximo = (idx + 1) % n;
       const entrante = siguiente;
       entrante.currentTime = 0;
-      entrante.play().then(() => {
-        idx = proximo;
-        entrante.style.opacity = "1";
-        actual.style.opacity = "0";
-        const saliente = actual;
-        actual = entrante;
-        siguiente = saliente;
-        setTimeout(() => preparar(siguiente, (idx + 1) % n), 1000);
-      }).catch(() => {
-        idx = proximo;
-        preparar(entrante, (idx + 1) % n);
-        avanzar(intentos + 1);
-      });
+      entrante
+        .play()
+        .then(() => {
+          idx = proximo;
+          entrante.style.opacity = "1";
+          actual.style.opacity = "0";
+          const saliente = actual;
+          actual = entrante;
+          siguiente = saliente;
+          setTimeout(() => preparar(siguiente, (idx + 1) % n), 1000);
+        })
+        .catch(() => {
+          idx = proximo;
+          preparar(entrante, (idx + 1) % n);
+          avanzar(intentos + 1);
+        });
     }
 
     [actual, siguiente].forEach((v) => {
-      v.addEventListener("ended", () => { if (v === actual) avanzar(); });
-      v.addEventListener("error", () => { if (v === actual) avanzar(); });
+      v.addEventListener("ended", () => {
+        if (v === actual) avanzar();
+      });
+      v.addEventListener("error", () => {
+        if (v === actual) avanzar();
+      });
     });
 
     /* pausa el video cuando la portada no se ve, y lo retoma al volver */
@@ -1547,6 +1662,7 @@ function fondosAleatorios() {
     }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();

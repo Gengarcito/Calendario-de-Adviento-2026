@@ -102,8 +102,8 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 4,
-      titulo: "Una canción para ti",
-      subtitulo: "La elegí pensando en tus ojos",
+      titulo: "Canciones para ti",
+      subtitulo: "Las elegí pensando en tus ojitos",
       forma: "caja",
       tipo: "cancion",
       datos: {
@@ -111,22 +111,23 @@ window.DICIEMBRE_CONTIGO = {
           {
             titulo: "Lo que siento",
             artista: "Cuco",
-            portada: "assets/fotos/portada-cancion-04.jpg",
+            portada: "assets/fotos/portada-cancion-01.jpg",
             archivo: "assets/audio/cancion-dia-04-01.mp3",
-            porque:
-              "Te dedicaría esta canción porque representa una pequeña parte de todo lo que siento por ti. Porque te amo muchísimo, más de lo que a veces puedo expresar con palabras. Me encanta todo de ti, tu forma de ser, tus ojitos, tu sonrisa y hasta esos pequeños detalles que quizá tú no notas, pero que para mí te hacen tan especial. No sé cómo explicarte todo lo que provocas en mí, pero si tuviera que elegir una canción para acercarme un poquito a lo que siento por ti, sería esta. Porque eres tú, mi niña, mi Liz y porque te amo demasiado con toda mi alma y todo mi ser....",
+            porque: "Cada vez que escucho esta canción, tu carita se me viene a la mente, esta canción representa una pequeña parte de todo lo que siento por ti. Porque te amo muchísimo, más de lo que a veces puedo expresar con palabras. Me encanta todo de ti, tu forma de ser, tus ojitos, tu sonrisa y hasta esos pequeños detalles que quizá tú no notas, pero que para mí te hacen tan especial. No sé cómo explicarte todo lo que provocas en mí, pero si tuviera que elegir una canción para acercarme un poquito a lo que siento por ti, sería esta. Porque eres tú, mi niña, mi Liz y porque te amo demasiado con toda mi alma y todo mi ser....",
           },
           {
-            titulo: "[Nombre de la canción 2]",
-            artista: "[Artista]",
+            titulo: "Bonita",
+            artista: "Cabas",
+            portada: "assets/fotos/portada-cancion-02.jpg",
             archivo: "assets/audio/cancion-dia-04-02.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Esta me gusta porque me recuerda a lo bonita que eres, pero no solamente por fuera, sino también por todas esas pequeñas cosas que forman parte de ti. Me gusta la idea de dedicarte una canción que transmita lo especial que puede ser alguien ante los ojos de otra persona. Y para mí, tú tienes esa capacidad de hacer que algo tan sencillo como verte se convierta en uno de mis momentos favoritos.",
           },
           {
-            titulo: "[Nombre de la canción 3]",
-            artista: "[Artista]",
+            titulo: "Salvia ",
+            artista: "ataquemos",
+            portada: "assets/fotos/portada-cancion-03.jpg",
             archivo: "assets/audio/cancion-dia-04-03.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Te dedicaría esta canción por esa sensación tan particular que transmite. Me recuerda a esos sentimientos que aparecen cuando alguien ocupa un lugar importante en tus pensamientos, incluso cuando no está cerca. Quería incluirla porque hay momentos, recuerdos y emociones que inevitablemente me hacen pensar en ti, y esta canción tiene algo que me conecta con todo eso.",
           },
         ],
       },
@@ -139,7 +140,7 @@ window.DICIEMBRE_CONTIGO = {
       tipo: "anecdota",
       datos: {
         parrafos: [
-          "[Cuéntala anécdota graciosa o la broma que ambos recuerdan. Sin inventar nada: escribe tal como pasó.]",
+          "Estaba buscando alguna foto o video de esos momentos en los que la pasamos bien, nos reímos y parece que todo está perfecto, pero no encontré ninguno que pudiera poner.Y eso me hizo pensar en algo: muchos de los momentos más bonitos que hemos vivido no quedaron registrados en una fotografía ni en un video, simplemente los vivimos, sin preocuparnos por registrarlo, porque en ese instante lo único que importaba éramos tú y yo....Y con esto no quiero decir que no me gustaría tener fotos o videos de nuestras experiencias, al contrario, me encantaría guardar muchísimos de esos momentos, pero me di cuenta de que gran parte de los recuerdos más bonitos que tengo contigo solamente existen en mi memoria y espero que también en la tuya. No tengo una fotografía que pueda mostrarte ni un video que pueda reproducir, pero puedo cerrar los ojos y recordar lo bien que la pasábamos, nuestras risas, nuestras conversaciones y todas esas pequeñas cosas que hacíamos juntos, no hablo de un recuerdo en específico, sino de todos esos momentos en los que hacíamos algo tan sencillo que quizás para cualquier otra persona no significaría demasiado, pero que para mí terminaba convirtiéndose en algo especial simplemente porque lo estaba compartiendo contigo, mi amorcito. Creo que eso es lo bonito de nuestros recuerdos: que no todos necesitan quedar guardados en una galería para tener un lugar importante en nuestro corazón. Algunos simplemente se quedan con nosotros y yo tengo muchísimos así contigo.", 
         ],
       },
     },
@@ -167,16 +168,19 @@ window.DICIEMBRE_CONTIGO = {
         parrafos: [
           "[Una nota corta antes del panel: por qué grabaste estos audios y qué quieres que sienta al escucharlos.]",
         ],
-        /* Los audios van en assets/audio/teamo/ con estos nombres:
-           teamo-001.mp3, teamo-002.mp3 ... teamo-100.mp3 */
+        /* Un botón por línea, en orden:
+             "-Ingles-\nI love you"
+           Su audio se llama audioteamo1.mp3, audioteamo2.mp3 ...
+           También puedes usar:
+             { idioma: "Ingles", texto: "I love you", audio: "assets/audio/teamo/mi-audio.mp3" } */
         carpeta: "assets/audio/teamo/",
-        prefijo: "teamo-",
         extension: ".mp3",
         cantidad: 100,
-        /* Opcional: texto que se ve en cada casilla, en orden.
-           Si lo dejas vacío, todas dicen "Te amo".
-           Ejemplo: frases: ["Te amo", "Te quiero", "Eres mi todo", ...] */
-        frases: [],
+        frases: [
+          "-Ingles-\nI love you",
+          "-Español-\nTe amo",
+          "-Francés-\nJe t'aime",
+        ],
       },
     },
     {
@@ -190,7 +194,7 @@ window.DICIEMBRE_CONTIGO = {
           "Tu ternura - Admiro ese lado dulce que tienes, esos pequeños gestos y detalles que salen de ti naturalmente y que pueden hacer que un momento sencillo se vuelva especial.",
           "Tu espontaneidad - Admiro tus ocurrencias, tus comentarios inesperados y esas cosas que haces sin planearlas.",
           "Tus ojos - Admiro tus ojos porque tienen algo que siempre consigue llamar mi atención. Me gusta mirarlos, perderme un ratito en ellos y encontrar en cada mirada una razón más para quedarme contemplándote. Son de esas cosas tuyas que difícilmente podría dejar de admirar. ",
-          "Tu nobleza - Admiro que tengas un corazón bonito y que, detrás de tu carácter, exista ese lado sensible y cariñoso que te hace tan especial.",
+          "Tu nobleza - Admiro que tengas un corazón bonito y que detrás de tu carácter, exista ese lado sensible y cariñoso que te hace tan especial.",
           "Tu manera de ser - Admiro cada pequeña parte de tu personalidad, desde tu carácter hasta tus ocurrencias más inesperadas. Me gusta que puedas ser dulce, divertida, seria o renegona, porque todas esas facetas por asi decirlo forman parte de ti. No quisiera admirar solamente tus mejores momentos, sino también esas pequeñas cosas que te hacen ser Liz.",
       ],
       },
@@ -204,22 +208,26 @@ window.DICIEMBRE_CONTIGO = {
       datos: {
         canciones: [
           {
-            titulo: "[Nombre de la canción 1]",
-            artista: "[Artista]",
+            titulo: "La carta",
+            artista: "Jamby el Favo",
+            portada: "assets/fotos/portada-cancion-04.jpg",
             archivo: "assets/audio/cancion-dia-07-01.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "No podía dejar fuera esta canción porque su título me hace pensar en todas esas cosas que a veces quisiera decirte y que no siempre encuentro la manera de expresar. Hay sentimientos, recuerdos y pensamientos que merecen ser compartidos, y esta canción me pareció una bonita forma de transmitir una parte de ellos. Si pudiera convertir algunas de mis palabras en una canción, quizás tendría un poquito de lo que quiero decirte con esta dedicatoria.",
           },
           {
-            titulo: "[Nombre de la canción 2]",
-            artista: "[Artista]",
+            titulo: "SIN SABER DONDE VAMOS",
+            artista: "Darkiel",
+            portada: "assets/fotos/portada-cancion-05.jpg",
             archivo: "assets/audio/cancion-dia-07-02.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Quiero que conozcas esta canción porque me hace pensar en lo bonito que puede ser compartir el camino con alguien sin tener que conocer exactamente qué pasará después. A veces no tenemos todas las respuestas ni sabemos qué nos espera, pero creo que también hay algo especial en disfrutar el presente, valorar los momentos y permitirnos vivir nuevas experiencias. Me gusta la idea de seguir creando recuerdos contigo, sin necesidad de tenerlo todo planeado.",
           },
           {
-            titulo: "[Nombre de la canción 3]",
-            artista: "[Artista]",
+            titulo: "My Kind of Woman",
+            artista: "Mac DeMarco",
+            portada: "assets/fotos/portada-cancion-06.jpg",
             archivo: "assets/audio/cancion-dia-07-03.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Una de las razones por las que esta canción está aquí es porque su título obviamente me hace pensar inmediatamente en ti. Me gusta esa manera en la que una persona puede convertirse en alguien especial sin necesidad de hacer demasiado, simplemente siendo ella misma. Tiene una melodía que transmite una sensación muy bonita y tranquila, y quería dedicarte algo que representara esa admiración y ese cariño que siento cuando pienso en ti. Para mí, tienes muchas de esas cosas que hacen que seas mi tipo de persona, eres mi todo.",
+            
           },
         ],
       },
@@ -286,30 +294,32 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 13,
-      titulo: "Otra canción para ti",
-      subtitulo: "También me suena a ti",
+      titulo: "Otras canciones para ti",
+      subtitulo: "Te las dedico",
       forma: "caja",
       tipo: "cancion",
       datos: {
         canciones: [
           {
+            titulo: "Emociones",
+            artista: "Hades66",
+            portada: "assets/fotos/portada-cancion-07.jpg",
+            archivo: "assets/audio/cancion-dia-13-01.mp3",
+            porque: "Como no iba a poner esta canción, una canción que siempre quise dedicar y cada que la escucho pienso en ti mi vida. A veces hay sentimientos que son difíciles de explicar con palabras, pero que se hacen presentes en cada recuerdo, pensamiento y momento compartido. Quise incluirla porque hay cosas que siento y que quizás no siempre sé expresar de la mejor manera, pero que tienen un lugar muy especial dentro de mí.",
+          },
+          {
             titulo: "Enigmática",
             artista: "MALDITO ANTISOCIAL",
-            portada: "assets/fotos/portada-cancion-13.jpg",
-            archivo: "assets/audio/cancion-dia-13-01.mp3",
-            porque: "Elegí esta canción porque de alguna manera, me recuerda a ti. A esa forma tan especial que tienes de llamar mi atención, a lo mucho que me gusta observarte y a todos esos pequeños detalles que te hacen ser tú. Me gusta especialmente porque transmite esa sensación de querer quedarme un ratito más contigo, de disfrutar tu compañía y de no querer que ciertos momentos terminen. Para mí, tienes algo que no sé explicar del todo, algo que simplemente te hace especial.",
-          },
-          {
-            titulo: "[Nombre de la canción 2]",
-            artista: "[Artista]",
+            portada: "assets/fotos/portada-cancion-08.jpg",
             archivo: "assets/audio/cancion-dia-13-02.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Elegí esta canción porque de alguna manera, me recuerda a ti. A esa forma tan especial que tienes de llamar mi atención, a lo mucho que me gusta observarte y a todos esos pequeños detalles que te hacen ser tú. Me gusta especialmente porque transmite esa sensación de querer quedarme un ratito más contigo, de disfrutar tu compañía y de no querer que ciertos momentos terminen. Para mí tienes algo que no sé explicar del todo, algo que simplemente te hace especial.",
           },
           {
-            titulo: "[Nombre de la canción 3]",
-            artista: "[Artista]",
+            titulo: "YOKO",
+            artista: "Alvaro Diaz",
+            portada: "assets/fotos/portada-cancion-09.jpg",
             archivo: "assets/audio/cancion-dia-13-03.mp3",
-            porque: "[Explica por qué elegiste esta canción.]",
+            porque: "Te dedicaría esta canción porque tiene ese estilo y esa vibra que me hacen pensar en ti. Me gusta la idea de dedicarte una canción que me recuerde a tu esencia, a lo mucho que puedes llamar mi atención y a esa sensación de querer compartir momentos contigo, de querer todo contigo mi niña. Además, tiene algo especial que hace que quiera relacionarla contigo cada vez que la escucho.",
           },
         ],
       },
@@ -463,7 +473,7 @@ window.DICIEMBRE_CONTIGO = {
       datos: {
         texto:
           "[Escribe una nota especial para la víspera. Mañana se revela la invitación.]",
-        fechaObjetivo: "2026-12-24T00:00:00-05:00",
+        fechaObjetivo: "2026-12-23T00:00:00-05:00",
       },
     },
     {

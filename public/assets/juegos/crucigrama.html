@@ -29,14 +29,21 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
 .btn:hover{transform:translateY(-2px);border-color:var(--sky)}
 .btn.gold{background:var(--gold);color:#273043;border-color:var(--gold)}
 .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:20px;align-items:start}
+#app-view{position:relative}
+.inicio-overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;border-radius:20px;background:rgba(9,21,35,.32);backdrop-filter:blur(5px);pointer-events:none}
+.inicio-overlay.hidden{display:none}
+.inicio-tarjeta{max-width:340px;padding:22px 24px;text-align:center;background:rgba(18,35,54,.94);border:1px solid var(--gold);border-radius:18px;box-shadow:0 18px 50px #0007}
+.inicio-brillo{font-size:20px;letter-spacing:6px;color:var(--sky)}
+.inicio-tarjeta h2{font-family:"Outfit",sans-serif;font-size:clamp(18px,4vw,26px);line-height:1.15;color:var(--gold);margin:8px 0}
+.inicio-tarjeta p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
 .card{background:rgba(18,35,54,.96);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 45px #0002}
 .card h2{font-size:20px;margin:0 0 6px}
 .sub{color:var(--muted);font-size:13px;line-height:1.5}
 .board-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:15px}
 .pill{font-size:11px;font-weight:800;color:var(--gold);border:1px solid #705f41;background:#473b292e;border-radius:99px;padding:7px 10px;white-space:nowrap}
-.grid-wrap{max-width:590px;margin:auto}
+.grid-wrap{max-width:700px;margin:auto}
 .grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));aspect-ratio:1;gap:2px;background:#24384b;padding:4px;border-radius:9px;overflow:hidden}
-.cell{min-width:0;min-height:0;background:#f4f8fa;color:#142a39;border:0;border-radius:2px;position:relative;text-align:center;padding:0;font-family:"Outfit",sans-serif;font-size:clamp(10px,2vw,22px);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.cell{min-width:0;min-height:0;background:#f4f8fa;color:#142a39;border:0;border-radius:2px;position:relative;text-align:center;padding:0;font-family:"Outfit",sans-serif;font-size:clamp(10px,2.4vw,22px);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 .cell.block{background:#172b3e;pointer-events:none}
 .cell.related{background:#d7eef8}
 .cell.selected{background:#f9dda0;box-shadow:inset 0 0 0 2px #d79c3e;z-index:1}
@@ -45,17 +52,18 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
 .cell .num{position:absolute;top:1px;left:2px;font:700 clamp(6px,.8vw,10px) "DM Sans",sans-serif;color:#526879}
 .cell.pop{animation:pop .45s ease}
 @keyframes pop{50%{transform:scale(1.12);background:#78dfae}}
-.side{display:grid;gap:18px}
+.side{display:grid;gap:18px;align-content:start;min-width:0}
+.clues-card{max-height:290px;overflow-y:auto;overscroll-behavior:contain}
 .clue-group{margin-top:18px}
 .clue-group h3{font-size:15px;color:var(--gold);margin-bottom:10px}
 .clue-list{display:grid;gap:6px}
-.clue{width:100%;text-align:left;color:var(--text);background:#1a3045;border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35}
+.clue{width:100%;text-align:left;color:var(--text);background:#1a3045;border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
 .clue:hover,.clue.active{border-color:var(--sky);background:#24445a}
 .clue.done{color:var(--green)}
 .clue strong{color:var(--sky);margin-right:6px}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
-.stat{background:#1a3045;border-radius:11px;padding:11px}
-.stat span{display:block;color:var(--muted);font-size:11px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.stat{background:#1a3045;border-radius:11px;padding:11px;min-width:0}
+.stat span{display:block;color:var(--muted);font-size:11px;word-break:break-word}
 .stat strong{font-family:"Outfit",sans-serif;font-size:22px}
 .progress-track{height:8px;background:#2c4256;border-radius:99px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));width:0;transition:width .4s}
@@ -78,8 +86,10 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
 .streak-message::before,.streak-message::after{content:'✦ ✨ ❄';color:var(--gold);padding:0 12px;display:inline-block;animation:twinkle 1s infinite alternate}
 @keyframes streakIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes twinkle{to{transform:scale(1.25) rotate(12deg);opacity:.5}}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){main{padding:18px 10px 24px}.card{padding:14px;border-radius:15px}.side{grid-template-columns:1fr}.grid{gap:1px;padding:2px}.cell .num{font-size:6px;top:0;left:1px}.hero{padding-bottom:18px}.ornament{display:none}.streak-message{font-size:16px}}
+/* Siempre en horizontal: tablero a la izquierda, pistas a la derecha */
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);gap:10px}.side{grid-template-columns:1fr}.card{padding:14px}.clues-card{max-height:320px}.clue{font-size:12px;padding:8px 10px}.hero{padding-bottom:12px}}
+@media(max-width:620px){main{padding:12px 8px 16px}.card{padding:10px;border-radius:12px}.clues-card{max-height:300px}.layout{gap:8px}.board-head{margin-bottom:8px}.board-head .sub{font-size:11px}.pill{font-size:9px;padding:5px 7px}.grid{gap:1px;padding:2px}.cell{font-size:clamp(8px,2.4vw,14px)}.cell .num{font-size:5px;top:0;left:1px}.clue{font-size:11px;padding:7px 8px;line-height:1.25}.clue-group{margin-top:10px}.clue-group h3{font-size:12px;margin-bottom:6px}.stat-grid{gap:5px;margin:8px 0}.stat{padding:7px}.stat span{font-size:9px}.stat strong{font-size:16px}.input-line{margin-top:8px;gap:5px}.btn{padding:8px 9px;font-size:11px}.field{padding:7px 8px;font-size:11px}.hero h1{font-size:clamp(20px,5.5vw,30px)}.hero p{font-size:12px}.eyebrow{font-size:10px}.hero{padding-bottom:8px}.ornament{display:none}.streak-message{font-size:14px;padding:8px 10px}.footer{font-size:10px;padding-bottom:4px}}
+@media(max-width:400px){.layout{grid-template-columns:minmax(0,1.4fr) minmax(100px,.6fr);gap:6px}.clues-card{max-height:280px}.clue{font-size:10px;padding:6px}.card{padding:6px}.stat strong{font-size:14px}.btn{padding:7px 6px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -95,6 +105,13 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
   <div id="streak-message" class="streak-message hidden" role="status" aria-live="polite"></div>
 
   <section id="app-view">
+    <div id="inicio-overlay" class="inicio-overlay" aria-hidden="true">
+      <div class="inicio-tarjeta">
+        <div class="inicio-brillo">✦ ❄ ✦</div>
+        <h2>Dale click a una casilla para comenzar</h2>
+        <p>Toca cualquier espacio del crucigrama y su pista aparecerá sola. ❤️</p>
+      </div>
+    </div>
     <div class="layout">
       <section class="card">
         <div class="board-head">
@@ -130,7 +147,7 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
           <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
         </section>
 
-        <section class="card">
+        <section class="card clues-card">
           <h2>Pistas</h2>
           <p class="sub">Cada pista guarda un recuerdo. Selecciona una para ir a su palabra.</p>
           <div class="clue-group">
@@ -148,7 +165,7 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
 
   <section id="final-view" class="final hidden">
     <div class="sparkle" aria-hidden="true">❄ ✨ ❤️ 🎄 ✨ ❄</div>
-    <h2>¡LO LOGRASTE, LIZ! ❤️</h2>
+    <h2>¡LO LOGRASTE, MI NIÑA! ❤️</h2>
     <div class="letter">¡COMPLETASTE NUESTRO CRUCIGRAMA! 🎄 Cada palabra escondía algo de nosotros: nuestros recuerdos, nuestras bromas, nuestros personajes y esas pequeñas cosas que hacen que nuestra historia sea tan bonita. Quería regalarte algo diferente, algo que te sacara una sonrisa y que te recordara todos esos detallitos que compartimos. Y si llegaste hasta aquí, espero que hayas disfrutado este pequeño juego tanto como yo disfruté preparándolo para ti. Te amo hasta el infinito y más allá. ♾️❤️ Con muchísimo cariño, Esteban ❤️ Un pequeño regalo navideño para ti.</div>
     <div id="final-stats" class="stats-line"></div>
     <button id="play-again" class="btn gold">Volver a intentarlo</button>
@@ -234,9 +251,21 @@ function renderClues(){
  for(let direction of ["across","down"]){
   $(direction).innerHTML="";
   placed.filter(p=>p.dir===direction).sort((a,b)=>a.number-b.number).forEach(p=>{
-   let b=document.createElement("button");b.className="clue"+(p.id===active?" active":"")+(completedSet.has(p.id)?" done":"");b.innerHTML="<strong>"+p.number+".</strong> "+escapeHTML(p.clue);b.onclick=()=>{if(mode==="game"&&completedSet.has(p.id))return;active=p.id;dir=p.dir;paint();renderClues();if(mode==="game")focusCell(nextEditable(p,-1,1)??p.cells[0])};$(direction).append(b);
+   let b=document.createElement("button");b.className="clue"+(p.id===active?" active":"")+(completedSet.has(p.id)?" done":"");b.dataset.pid=p.id;b.innerHTML="<strong>"+p.number+".</strong> "+escapeHTML(p.clue);b.onclick=()=>{if(mode==="game"&&completedSet.has(p.id))return;active=p.id;dir=p.dir;paint();renderClues();if(mode==="game")focusCell(nextEditable(p,-1,1)??p.cells[0])};$(direction).append(b);
   });
  }
+revealClue();
+}
+/* La pista activa se busca sola dentro del panel de pistas */
+function revealClue(){
+if(mode==="preview")return;
+const p=placed.find(x=>x.id===active);if(!p)return;
+const btn=document.querySelector('.clue[data-pid="'+p.id+'"]');if(!btn)return;
+const box=document.querySelector('.clues-card');if(!box)return;
+const br=btn.getBoundingClientRect(),cr=box.getBoundingClientRect();
+if(br.top<cr.top+6||br.bottom>cr.bottom-6){
+box.scrollTo({top:box.scrollTop+(br.top-cr.top)-(cr.height-br.height)/2,behavior:'smooth'});
+}
 }
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
 function paint(){
@@ -244,6 +273,7 @@ function paint(){
  [...$("grid").children].forEach((el,i)=>{el.classList.toggle("related",!!p&&p.cells.includes(i));el.classList.toggle("selected",i===selected);el.classList.toggle("correct",mode==="game"&&placed.some(x=>completedSet.has(x.id)&&x.cells.includes(i)))});
 }
 function selectCell(i,toggle=false){
+ if(mode==="preview")startGame();
  if(mode!=="game")return;
  let available=placed.filter(p=>p.cells.includes(i)&&!completedSet.has(p.id));if(!available.length)return;
  if(toggle&&selected===i&&available.length>1){let next=available.find(p=>p.dir!==dir);if(next){active=next.id;dir=next.dir}}
@@ -290,6 +320,7 @@ function updateStats(){
 }
 function formatTime(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 function startGame(){
+ $("inicio-overlay").classList.add("hidden");
  mode="game";seconds=0;mistakes=0;values=Array(225).fill("");completedSet.clear();wrongSeen.clear();streak=0;bestStreak=0;
  $("streak-message").classList.add("hidden");clearInterval(timer);timer=setInterval(()=>{seconds++;updateStats()},1000);
  selected=placed[0]?.cells[0]??-1;active=placed[0]?.id||null;dir=placed[0]?.dir||"across";
@@ -323,14 +354,14 @@ document.addEventListener("keydown",e=>{
 
 /* Avisa a la página de afuera su altura para no tener scroll interno */
 function reportHeight(){
- if(window.parent&&window.parent!==window)window.parent.postMessage({tipo:"juego-altura",alto:Math.ceil(document.documentElement.scrollHeight)},"*");
+ if(window.parent&&window.parent!==window)window.parent.postMessage({tipo:"juego-altura",alto:Math.ceil(document.body.scrollHeight)},"*");
 }
 if("ResizeObserver" in window)new ResizeObserver(reportHeight).observe(document.body);
 window.addEventListener("load",reportHeight);
 window.addEventListener("resize",reportHeight);
 
 /* Arranque: el juego empieza solo (el diseño se genera al azar, siempre con las 15 palabras) */
-(function(){let tries=0;do{generate();tries++}while(missing.length&&tries<20);startGame();reportHeight()})();
+(function(){let tries=0;do{generate();tries++}while(missing.length&&tries<20);renderGrid();renderClues();updateStats();reportHeight()})();
 </script>
 </body>
 </html>

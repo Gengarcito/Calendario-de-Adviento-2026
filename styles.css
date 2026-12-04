@@ -2677,8 +2677,9 @@ body {
 .teamo-txt {
   font-size: .62rem;
   letter-spacing: .5px;
-  line-height: 1.15;
+  line-height: 1.2;
   opacity: .85;
+  white-space: pre-line;
 }
 
 .teamo-btn.escuchada {
@@ -2715,6 +2716,21 @@ body {
 /* ============================================================
    Juego (crucigrama) dentro del día
    ============================================================ */
+/* El juego necesita todo el ancho posible */
+.tarjeta-sorpresa.es-juego {
+  padding: 28px 24px;
+}
+
+.tarjeta-sorpresa.es-juego .cuerpo-sorpresa {
+  max-width: 1000px;
+}
+
+@media(max-width:620px) {
+  .tarjeta-sorpresa.es-juego {
+    padding: 14px 6px;
+  }
+}
+
 .juego-marco {
   max-width: 1000px;
   margin: 0 auto;
@@ -2728,7 +2744,7 @@ body {
 .juego-iframe {
   display: block;
   width: 100%;
-  height: 1500px;
+  height: 900px;
   border: 0;
 }
 
@@ -2824,6 +2840,7 @@ body {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   max-width: 92%;
   margin-top: 4px;
@@ -2838,4 +2855,120 @@ body {
 .forma-sobre .etiqueta {
   margin-top: 4px;
   margin-bottom: calc(28% + 2px);
+}
+
+/* ===== Canción como disco de vinilo que gira al reproducir ===== */
+.disco-wrap {
+  position: relative;
+  width: 172px;
+  height: 108px;
+  flex-shrink: 0;
+}
+
+.disco-portada {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 108px;
+  height: 108px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--burdeos), var(--oro));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--oro-claro);
+  font-size: 1.8rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+.disco-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.disco-portada .placeholder-img {
+  display: none;
+}
+
+.disco-pos {
+  position: absolute;
+  left: 56px;
+  top: 0;
+  z-index: 1;
+  width: 108px;
+  height: 108px;
+  transition: transform .6s ease;
+}
+
+.reproductor.sonando .disco-pos {
+  transform: translateX(8px);
+}
+
+.disco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg,
+      rgba(255, 255, 255, 0) 0 8%,
+      rgba(255, 255, 255, .22) 12%,
+      rgba(255, 255, 255, 0) 18% 58%,
+      rgba(255, 255, 255, .16) 62%,
+      rgba(255, 255, 255, 0) 68%),
+    repeating-radial-gradient(circle at center, #1a1a1a 0 2px, #0c0c0c 2px 4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .4);
+  animation: girar-disco 3.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.disco::before {
+  content: "";
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 44%, rgba(112, 31, 50, .95) 44% 56%, transparent 56%),
+    radial-gradient(circle, var(--oro-claro), var(--oro));
+}
+
+.disco::after {
+  content: "";
+  position: absolute;
+  inset: 47%;
+  border-radius: 50%;
+  background: var(--crema);
+}
+
+.reproductor.sonando .disco {
+  animation-play-state: running;
+}
+
+@keyframes girar-disco {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disco {
+    animation-duration: 12s;
+  }
+}
+
+/* Tiempo debajo de la barra de la canción */
+.tiempo-audio {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  font-size: .75rem;
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
 }
