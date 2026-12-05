@@ -119,11 +119,15 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 5,
-      "titulo": "Sorpresa del día 5",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Uno de nuestros momentos divertidos",
+      "subtitulo": "De los que se quedan guardados",
       "forma": "ventana",
-      "tipo": "bloqueado",
-      "datos": {}
+      "tipo": "anecdota",
+      "datos": {
+        "parrafos": [
+          "Estaba buscando alguna foto o video de esos momentos en los que la pasamos bien, nos reímos y parece que todo está perfecto, pero no encontré ninguno que pudiera poner.Y eso me hizo pensar en algo: muchos de los momentos más bonitos que hemos vivido no quedaron registrados en una fotografía ni en un video, simplemente los vivimos, sin preocuparnos por registrarlo, porque en ese instante lo único que importaba éramos tú y yo....Y con esto no quiero decir que no me gustaría tener fotos o videos de nuestras experiencias, al contrario, me encantaría guardar muchísimos de esos momentos, pero me di cuenta de que gran parte de los recuerdos más bonitos que tengo contigo solamente existen en mi memoria y espero que también en la tuya. No tengo una fotografía que pueda mostrarte ni un video que pueda reproducir, pero puedo cerrar los ojos y recordar lo bien que la pasábamos, nuestras risas, nuestras conversaciones y todas esas pequeñas cosas que hacíamos juntos, no hablo de un recuerdo en específico, sino de todos esos momentos en los que hacíamos algo tan sencillo que quizás para cualquier otra persona no significaría demasiado, pero que para mí terminaba convirtiéndose en algo especial simplemente porque lo estaba compartiendo contigo, mi amorcito. Creo que eso es lo bonito de nuestros recuerdos: que no todos necesitan quedar guardados en una galería para tener un lugar importante en nuestro corazón. Algunos simplemente se quedan con nosotros y yo tengo muchísimos así contigo."
+        ]
+      }
     },
     {
       "dia": 6,
