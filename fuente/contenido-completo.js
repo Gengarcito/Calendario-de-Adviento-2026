@@ -152,8 +152,15 @@ window.DICIEMBRE_CONTIGO = {
       tipo: "carta",
       datos: {
         parrafos: [
-          "[Escribe aquí una carta romántica y personal. Puede empezar con: 'Hoy no hay una razón especial para escribirte, aparte de que te pensé...' ]",
-          "[Agrega los párrafos que quieras. La carta se muestra con una animación de escritura.]",
+          "Hoy no hay una razón especial para escribirte, aparte de que te pensé y me dieron ganas de escribirte muchas cosas. No es un aniversario, no es tu cumpleaños ni hay alguna fecha que necesite una celebración, simplemente eres tú y a veces eso es motivo suficiente para querer escribirte algo.",
+          "Sabes? , no mami no sabes pero hay muchas cosas que me gustan de ti y que quizás no te digo tan seguido como debería y como quisiera pero me gusta tu forma de ser, tus ocurrencias, tu manera de hablar, tus ojitos, tu sonrisa y hasta esas pequeñas cosas que probablemente tú ni siquiera notas. Me gusta descubrir detalles de ti, escuchar lo que tienes para contarme y conocer esas partes de tu personalidad que te hacen ser quien eres.",
+          "A veces me pongo a recordar momentos que hemos compartido y termino sonriendo por cosas que quizás en su momento parecían insignificantes como una conversación, una risa, un abrazo, una salida o simplemente estar juntos sin tener que hacer nada extraordinario y es que creo que una de las cosas más bonitas de compartir tiempo contigo es que no necesito que suceda algo increíble para disfrutarlo muchas veces basta con tenerte cerca.",
+          "También me pongo a pensar en por qué no abrí los ojos antes de tener que perderte y en tantas cosas que quizás pude haber hecho diferente. Perdóname mi vida, déjame demostrarte que de verdad te amo con todo mi alma y todo mi ser mi amorcito, no quiero que mis palabras se queden solamente en promesas, quiero que también puedas ver lo que siento en mis acciones, en mis detalles y en cada pequeña cosita que hago por ti.",
+          "También quiero que sepas que no tienes que hacer algo especial para que quiera dedicarte palabras bonitas. No necesitas estar arreglada, tener un buen día, estar de buen humor o hacer algo para llamar mi atención. Me gusta admirarte en tus diferentes facetas, incluso en esos días en los que quizás no te sientas tan bien contigo misma.",
+          "No sé cuántas veces te he dicho que hay tantas cosas que quisiera hacer y escribirte pero a veces no me organizo muy bien mi tikita. Aun así trato de darte mi amor en cada cosita que hago por ti mi niña. Quizás no siempre encuentre la manera perfecta de expresarme pero quiero que sepas que detrás de cada detalle hay cariño, ilusión y muchas ganas de hacerte sentir especial.",
+          "Y si alguna vez te preguntas por qué te escribo tantas cosas, creo que la respuesta es bastante sencilla: porque me gusta que sepas lo especial que eres para mí, no quiero esperar a una ocasión especial para recordártelo porque no todas las cosas bonitas necesitan una fecha en el calendario.",
+          "Así que hoy simplemente quería escribirte, recordarte que me encanta que seas tú y que hay muchas cosas de ti que me hacen sonreír incluso cuando no estás conmigo.",
+          "Te quiero mucho, mi amorcito y esta carta no necesita ningún motivo más que ese.",
         ],
         firma: "Papita",
       },
