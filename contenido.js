@@ -152,11 +152,23 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 7,
-      "titulo": "Sorpresa del día 7",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Cien formas de decir te amo",
+      "subtitulo": "Toca cada una y escúchala",
       "forma": "paquete",
-      "tipo": "bloqueado",
-      "datos": {}
+      "tipo": "teamo",
+      "datos": {
+        "parrafos": [
+          "[Una nota corta antes del panel: por qué grabaste estos audios y qué quieres que sienta al escucharlos.]"
+        ],
+        "carpeta": "assets/audio/teamo/",
+        "extension": ".mp3",
+        "cantidad": 100,
+        "frases": [
+          "-Ingles-\nI love you",
+          "-Español-\nTe amo",
+          "-Francés-\nJe t'aime"
+        ]
+      }
     },
     {
       "dia": 8,
