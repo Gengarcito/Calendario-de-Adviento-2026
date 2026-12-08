@@ -50,15 +50,15 @@
   function diasDesbloqueados() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 10)) return 0;
-    if (f.anio > ANIO || f.mes > 10) return 24;
+    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 12)) return 0;
+    if (f.anio > ANIO || f.mes > 12) return 24;
     return Math.max(0, Math.min(24, f.dia));
   }
 
   function diaActual() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    return f.anio === ANIO && f.mes === 10 ? f.dia : null;
+    return f.anio === ANIO && f.mes === 12 ? f.dia : null;
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
@@ -325,7 +325,8 @@
   }
 
   function abrirPuerta(n, btn) {
-    if (n > diasDesbloqueados()) return;
+    const d = DIAS.find((x) => Number(x.dia) === n);
+    if (!d || d.oculto || n > diasDesbloqueados()) return;
     const r = btn.getBoundingClientRect();
     btn.classList.add("abriendo");
     particulasEn(r.left + r.width / 2, r.top + r.height / 2, 16);
