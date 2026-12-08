@@ -161,12 +161,19 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 8,
-      "titulo": "Sorpresa del día 8",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Algo que admiro de ti",
+      "subtitulo": "Todo lo que veo cuando te miro",
       "forma": "adorno",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "cualidades",
+      "datos": {
+        "items": [
+          "Tu ternura - Admiro ese lado dulce que tienes, esos pequeños gestos y detalles que salen de ti naturalmente y que pueden hacer que un momento sencillo se vuelva especial.",
+          "Tu espontaneidad - Admiro tus ocurrencias, tus comentarios inesperados y esas cosas que haces sin planearlas.",
+          "Tus ojitos - Admiro tus ojitos porque tienen algo que siempre consigue llamar mi atención. Me gusta mirarlos, perderme un ratito en ellos y encontrar en cada mirada una razón más para quedarme contemplándote. Son de esas cosas tuyas que difícilmente podría dejar de admirar. ",
+          "Tu nobleza - Admiro que tengas un corazón bonito y que detrás de tu carácter, exista ese lado sensible y cariñoso que te hace tan especial.",
+          "Tu manera de ser - Admiro cada pequeña parte de tu personalidad, desde tu carácter hasta tus ocurrencias más inesperadas. Me gusta que puedas ser dulce, divertida, seria o renegona, porque todas esas facetas por asi decirlo forman parte de ti. No quisiera admirar solamente tus mejores momentos, sino también esas pequeñas cosas que te hacen ser Liz."
+        ]
+      }
     },
     {
       "dia": 9,
