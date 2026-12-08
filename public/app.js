@@ -50,15 +50,15 @@
   function diasDesbloqueados() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 12)) return 0;
-    if (f.anio > ANIO || f.mes > 12) return 24;
+    if (f.anio < ANIO || (f.anio === ANIO && f.mes < 10)) return 0;
+    if (f.anio > ANIO || f.mes > 10) return 24;
     return Math.max(0, Math.min(24, f.dia));
   }
 
   function diaActual() {
     if (CFG.modoDemo) return 24;
     const f = fechaPeru();
-    return f.anio === ANIO && f.mes === 12 ? f.dia : null;
+    return f.anio === ANIO && f.mes === 10 ? f.dia : null;
   }
 
   // FECHA DIA ABRIR REGALOS DESBLOQUEAR
@@ -285,7 +285,7 @@
 
     DIAS.forEach((d) => {
       const n = Number(d.dia);
-      const bloqueada = n > max;
+      const bloqueada = n > max || d.oculto === true;
       const descubierta = descubiertas.has(n);
       const btn = document.createElement("button");
       btn.className =
@@ -293,7 +293,8 @@
         (bloqueada ? " bloqueada" : "") +
         (!bloqueada && !descubierta ? " disponible" : "") +
         (descubierta ? " descubierta" : "") +
-        (hoy === n && !descubierta ? " hoy" : "");
+        (hoy === n && !descubierta ? " hoy" : "") +
+        (d.oculto ? " oculta" : "");
       btn.disabled = bloqueada;
       btn.dataset.dia = n;
       btn.setAttribute(

@@ -152,23 +152,12 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 7,
-      "titulo": "Cien formas de decir te amo",
-      "subtitulo": "Toca cada una y escúchala",
+      "titulo": "Sorpresa del día 7",
+      "subtitulo": "Disponible próximamente",
       "forma": "paquete",
-      "tipo": "teamo",
-      "datos": {
-        "parrafos": [
-          "[Una nota corta antes del panel: por qué grabaste estos audios y qué quieres que sienta al escucharlos.]"
-        ],
-        "carpeta": "assets/audio/teamo/",
-        "extension": ".mp3",
-        "cantidad": 100,
-        "frases": [
-          "-Ingles-\nI love you",
-          "-Español-\nTe amo",
-          "-Francés-\nJe t'aime"
-        ]
-      }
+      "tipo": "bloqueado",
+      "datos": {},
+      "oculto": true
     },
     {
       "dia": 8,
@@ -176,7 +165,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 9,
@@ -184,7 +174,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 10,
@@ -192,7 +183,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 11,
@@ -200,7 +192,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 12,
@@ -208,7 +201,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 13,
@@ -216,7 +210,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 14,
@@ -224,7 +219,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 15,
@@ -232,7 +228,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 16,
@@ -240,7 +237,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 17,
@@ -248,7 +246,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 18,
@@ -256,7 +255,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 19,
@@ -264,7 +264,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 20,
@@ -272,7 +273,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "ventana",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 21,
@@ -280,7 +282,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "sobre",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 22,
@@ -288,7 +291,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "paquete",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 23,
@@ -296,7 +300,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "adorno",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     },
     {
       "dia": 24,
@@ -304,7 +309,8 @@ window.DICIEMBRE_CONTIGO = {
       "subtitulo": "Disponible próximamente",
       "forma": "caja",
       "tipo": "bloqueado",
-      "datos": {}
+      "datos": {},
+      "oculto": false
     }
   ]
 };

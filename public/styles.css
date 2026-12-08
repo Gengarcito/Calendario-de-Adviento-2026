@@ -919,6 +919,23 @@ input:focus-visible {
   color: #cdbfa6
 }
 
+/* Puerta 7 oculta temporalmente: se ve borrosa y no se puede abrir */
+.puerta.oculta .etiqueta {
+  filter: blur(5px);
+  opacity: .65;
+  user-select: none
+}
+
+.puerta.oculta .icono-forma {
+  filter: blur(3px);
+  opacity: .5
+}
+
+.puerta.oculta .hoy-marca,
+.puerta.oculta .brillo-hoy {
+  display: none
+}
+
 .puerta.disponible .forma {
   box-shadow: 0 0 0 2px rgba(214, 173, 101, .6), 0 0 28px rgba(214, 173, 101, .4), var(--sombra);
   animation: respirar 2.6s infinite alternate

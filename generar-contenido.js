@@ -28,6 +28,10 @@ const raiz = __dirname;
 const rutaFuente = path.join(raiz, "fuente", "contenido-completo.js");
 const carpetaPublica = path.join(raiz, "public");
 
+/* Días que se mantienen ocultos aunque llegue su fecha.
+   Quita el número cuando quieras publicar ese día. */
+const OCULTAR = new Set([7]);
+
 function maximoDias() {
   const partes = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit"
@@ -66,14 +70,16 @@ const maximo = todo ? 24 : maximoDias();
 
 const salida = JSON.parse(JSON.stringify(datos));
 salida.dias = salida.dias.map((d) => {
-  if (Number(d.dia) <= maximo) return d;
+  const n = Number(d.dia);
+  if (n <= maximo && !OCULTAR.has(n)) return d;
   return {
     dia: d.dia,
     titulo: "Sorpresa del día " + d.dia,
     subtitulo: "Disponible próximamente",
     forma: d.forma || "caja",
     tipo: "bloqueado",
-    datos: {}
+    datos: {},
+    oculto: OCULTAR.has(n)
   };
 });
 
