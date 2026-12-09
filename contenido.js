@@ -177,12 +177,35 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 9,
-      "titulo": "Sorpresa del día 9",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Más música para ti",
+      "subtitulo": "Canciones que me hacen pensar en ti",
       "forma": "caja",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "cancion",
+      "datos": {
+        "canciones": [
+          {
+            "titulo": "La carta",
+            "artista": "Jamby el Favo",
+            "portada": "assets/fotos/portada-cancion-04.jpg",
+            "archivo": "assets/audio/cancion-dia-07-01.mp3",
+            "porque": "No podía dejar fuera esta canción porque su título me hace pensar en todas esas cosas que a veces quisiera decirte y que no siempre encuentro la manera de expresar. Hay sentimientos, recuerdos y pensamientos que merecen ser compartidos, y esta canción me pareció una bonita forma de transmitir una parte de ellos. Si pudiera convertir algunas de mis palabras en una canción, quizás tendría un poquito de lo que quiero decirte con esta dedicatoria."
+          },
+          {
+            "titulo": "SIN SABER DONDE VAMOS",
+            "artista": "Darkiel",
+            "portada": "assets/fotos/portada-cancion-05.jpg",
+            "archivo": "assets/audio/cancion-dia-07-02.mp3",
+            "porque": "Quiero que conozcas esta canción porque me hace pensar en lo bonito que puede ser compartir el camino con alguien sin tener que conocer exactamente qué pasará después. A veces no tenemos todas las respuestas ni sabemos qué nos espera, pero creo que también hay algo especial en disfrutar el presente, valorar los momentos y permitirnos vivir nuevas experiencias. Me gusta la idea de seguir creando recuerdos contigo, sin necesidad de tenerlo todo planeado."
+          },
+          {
+            "titulo": "My Kind of Woman",
+            "artista": "Mac DeMarco",
+            "portada": "assets/fotos/portada-cancion-06.jpg",
+            "archivo": "assets/audio/cancion-dia-07-03.mp3",
+            "porque": "Una de las razones por las que esta canción está aquí es porque su título obviamente me hace pensar inmediatamente en ti. Me gusta esa manera en la que una persona puede convertirse en alguien especial sin necesidad de hacer demasiado, simplemente siendo ella misma. Tiene una melodía que transmite una sensación muy bonita y tranquila, y quería dedicarte algo que representara esa admiración y ese cariño que siento cuando pienso en ti. Para mí, tienes muchas de esas cosas que hacen que seas mi tipo de persona, eres mi todo."
+          }
+        ]
+      }
     },
     {
       "dia": 10,
