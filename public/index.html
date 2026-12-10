@@ -164,7 +164,7 @@
         ♫
       </button>
       <div class="musica-info">
-        <span class="musica-label">Música ambiental</span>
+        <span class="musica-label" id="musica-label">Música ambiental</span>
         <input
           type="range"
           id="musica-volumen"
@@ -174,6 +174,19 @@
           aria-label="Volumen"
         />
       </div>
+      <select
+        class="musica-select"
+        id="musica-cancion"
+        aria-label="Elegir música ambiental"
+        title="Cambiar canción ambiental"
+      ></select>
+      <button
+        class="musica-mute musica-next"
+        id="musica-siguiente"
+        title="Siguiente canción ambiental"
+      >
+        ⏭
+      </button>
       <button class="musica-mute" id="musica-mute" title="Silenciar">♪</button>
     </div>
 

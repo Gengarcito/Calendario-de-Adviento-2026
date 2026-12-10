@@ -28,9 +28,8 @@ const raiz = __dirname;
 const rutaFuente = path.join(raiz, "fuente", "contenido-completo.js");
 const carpetaPublica = path.join(raiz, "public");
 
-/* Días que se mantienen ocultos aunque llegue su fecha.
-   Quita el número cuando quieras publicar ese día. */
-const OCULTAR = new Set([7]);
+/* Días ocultos. Vacío = ninguno oculto. */
+const OCULTAR = new Set([]);
 
 function maximoDias() {
   const partes = new Intl.DateTimeFormat("en-CA", {
@@ -66,7 +65,9 @@ if (!datos || !Array.isArray(datos.dias)) {
 
 /* 2. Filtrar según fecha de Perú */
 const todo = process.argv.includes("--todo");
-const maximo = todo ? 24 : maximoDias();
+const maximo = todo
+  ? 24
+  : Math.max(maximoDias(), Number(datos.configuracion?.abrirHasta) || 0);
 
 const salida = JSON.parse(JSON.stringify(datos));
 salida.dias = salida.dias.map((d) => {

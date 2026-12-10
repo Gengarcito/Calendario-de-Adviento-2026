@@ -285,7 +285,7 @@
 
     DIAS.forEach((d) => {
       const n = Number(d.dia);
-      const bloqueada = n > max || d.oculto === true;
+      const bloqueada = n > max;
       const descubierta = descubiertas.has(n);
       const btn = document.createElement("button");
       btn.className =
@@ -293,8 +293,7 @@
         (bloqueada ? " bloqueada" : "") +
         (!bloqueada && !descubierta ? " disponible" : "") +
         (descubierta ? " descubierta" : "") +
-        (hoy === n && !descubierta ? " hoy" : "") +
-        (d.oculto ? " oculta" : "");
+        (hoy === n && !descubierta ? " hoy" : "");
       btn.disabled = bloqueada;
       btn.dataset.dia = n;
       btn.setAttribute(
@@ -325,8 +324,7 @@
   }
 
   function abrirPuerta(n, btn) {
-    const d = DIAS.find((x) => Number(x.dia) === n);
-    if (!d || d.oculto || n > diasDesbloqueados()) return;
+    if (n > diasDesbloqueados()) return;
     const r = btn.getBoundingClientRect();
     btn.classList.add("abriendo");
     particulasEn(r.left + r.width / 2, r.top + r.height / 2, 16);
@@ -1255,16 +1253,85 @@
      8. Música ambiental
      --------------------------------------------------------- */
   const musica = $("musica-ambiente");
+  const CANCIONES = (
+    Array.isArray(CFG.musicaAmbiental)
+      ? CFG.musicaAmbiental
+      : CFG.musicaAmbiental
+        ? [CFG.musicaAmbiental]
+        : []
+  ).filter((r) => typeof r === "string" && r);
+  const ALEATORIA = CFG.musicaAmbientalAleatoria !== false;
+  const LS_MUSICA_ULTIMA = LS_MUSICA + "_ultima";
+
   let prefMusica = {
     activo: false,
     volumen: CFG.volumenInicial ?? 0.5,
     silenciado: false,
+    indice: null,
   };
   try {
     const guardado = JSON.parse(localStorage.getItem(LS_MUSICA) || "null");
     if (guardado && typeof guardado === "object")
       prefMusica = Object.assign(prefMusica, guardado);
   } catch (e) {}
+
+  function indiceValido() {
+    return (
+      Number.isInteger(prefMusica.indice) &&
+      prefMusica.indice >= 0 &&
+      prefMusica.indice < CANCIONES.length
+    );
+  }
+
+  /* En cada visita se elige una canción al azar. Con 3 o más se evita
+     repetir la del último acceso; con 2, cualquiera puede salir otra vez. */
+  function elegirInicio() {
+    if (!CANCIONES.length) {
+      prefMusica.indice = null;
+      return;
+    }
+    if (!ALEATORIA) {
+      if (!indiceValido()) prefMusica.indice = 0;
+      return;
+    }
+    let ultima = null;
+    try {
+      ultima = localStorage.getItem(LS_MUSICA_ULTIMA);
+    } catch (e) {}
+    let opciones = CANCIONES;
+    if (CANCIONES.length > 2 && ultima) {
+      const filtradas = CANCIONES.filter((r) => r !== ultima);
+      if (filtradas.length) opciones = filtradas;
+    }
+    const elegida = opciones[Math.floor(Math.random() * opciones.length)];
+    prefMusica.indice = CANCIONES.indexOf(elegida);
+    try {
+      localStorage.setItem(LS_MUSICA_ULTIMA, elegida);
+    } catch (e) {}
+  }
+  elegirInicio();
+
+  function cancionActual() {
+    return CANCIONES.length ? CANCIONES[prefMusica.indice] : "";
+  }
+
+  function nombreCancion(ruta, i) {
+    let nombres = CFG.nombresMusicaAmbiental;
+    if (!Array.isArray(nombres)) {
+      nombres = Object.keys(CFG)
+        .filter((k) => /^nombresMusicaAmbiental\d+$/.test(k))
+        .sort()
+        .map((k) => (Array.isArray(CFG[k]) ? CFG[k][0] : CFG[k]))
+        .filter((n) => typeof n === "string");
+    }
+    if (Array.isArray(nombres) && nombres[i]) return nombres[i];
+    return String(ruta)
+      .split("/")
+      .pop()
+      .replace(/\.[^.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  }
 
   function guardarMusica() {
     try {
@@ -1277,16 +1344,50 @@
     $("musica-toggle").textContent = prefMusica.activo ? "❚❚" : "♫";
     $("musica-mute").textContent = prefMusica.silenciado ? "×" : "♪";
     $("musica-volumen").value = Math.round(prefMusica.volumen * 100);
+
+    const sel = $("musica-cancion");
+    if (sel) {
+      if (sel.options.length !== CANCIONES.length)
+        sel.innerHTML = CANCIONES.map(
+          (r, i) =>
+            '<option value="' + i + '">' +
+            esc(nombreCancion(r, i)) +
+            "</option>",
+        ).join("");
+      if (indiceValido()) sel.value = String(prefMusica.indice);
+      sel.disabled = CANCIONES.length < 2;
+    }
+    const label = $("musica-label");
+    if (label)
+      label.textContent = CANCIONES.length
+        ? nombreCancion(cancionActual(), prefMusica.indice)
+        : "Música ambiental";
   }
 
   function reproducirMusica() {
-    if (!CFG.musicaAmbiental) return;
-    if (!musica.src) musica.src = CFG.musicaAmbiental;
+    if (!CANCIONES.length) return;
+    if (!musica.src || !musica.src.endsWith(cancionActual()))
+      musica.src = cancionActual();
     if (prefMusica.activo) musica.play().catch(() => {});
   }
 
+  function cambiarCancion(nuevoIndice) {
+    if (!CANCIONES.length) return;
+    prefMusica.indice =
+      ((nuevoIndice % CANCIONES.length) + CANCIONES.length) % CANCIONES.length;
+    try {
+      localStorage.setItem(LS_MUSICA_ULTIMA, cancionActual());
+    } catch (e) {}
+    musica.pause();
+    musica.src = cancionActual();
+    musica.currentTime = 0;
+    if (prefMusica.activo) musica.play().catch(() => {});
+    aplicarMusica();
+    guardarMusica();
+  }
+
   function initMusica() {
-    if (CFG.musicaAmbiental) musica.src = CFG.musicaAmbiental;
+    if (cancionActual()) musica.src = cancionActual();
     aplicarMusica();
 
     $("musica-toggle").addEventListener("click", () => {
@@ -1311,6 +1412,18 @@
       aplicarMusica();
       guardarMusica();
     });
+
+    const sel = $("musica-cancion");
+    if (sel)
+      sel.addEventListener("change", (e) =>
+        cambiarCancion(Number(e.target.value)),
+      );
+
+    const sig = $("musica-siguiente");
+    if (sig)
+      sig.addEventListener("click", () =>
+        cambiarCancion((prefMusica.indice || 0) + 1),
+      );
   }
 
   /* ---------------------------------------------------------
@@ -1368,7 +1481,7 @@
     };
 
     const iniciarMusica = () => {
-      if (!CFG.musicaAmbiental) return Promise.resolve();
+      if (!CANCIONES.length) return Promise.resolve();
       return musica.play().then(() => {
         prefMusica.activo = true;
         aplicarMusica();

@@ -14,7 +14,22 @@ window.DICIEMBRE_CONTIGO = {
       ]
     },
     "modoDemo": false,
-    "musicaAmbiental": "assets/audio/musica-ambiental.mp3",
+    "musicaAmbiental": [
+      "assets/audio/musicaambiental1.mp3",
+      "assets/audio/musicaambiental2.mp3",
+      "assets/audio/musicaambiental3.mp3"
+    ],
+    "nombresMusicaAmbiental1": [
+      "Last Christmas"
+    ],
+    "nombresMusicaAmbiental2": [
+      "Jingle Bells"
+    ],
+    "nombresMusicaAmbiental3": [
+      "Rockin' Around The Christmas Tree"
+    ],
+    "musicaAmbientalAleatoria": true,
+    "abrirHasta": 10,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -152,12 +167,121 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 7,
-      "titulo": "Sorpresa del día 7",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Cien formas de decir te amo",
+      "subtitulo": "Toca cada una y escúchala",
       "forma": "paquete",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": true
+      "tipo": "teamo",
+      "datos": {
+        "parrafos": [
+          "Grabé estos audios porque quería encontrar 100 formas diferentes de decirte algo que para mí nunca pierde su significado: te amo. Quería que pudieras escucharlo en distintos idiomas y sentir que aunque las palabras cambien, lo que siento por ti sigue siendo lo mismo. Espero que al escucharlos sonrías, te sientas querida y recuerdes lo especial que eres para mí. Porque si hay algo que quiero que tengas siempre presente es que te amo, en todos los idiomas y de todas las maneras posibles. 🐧❤️"
+        ],
+        "carpeta": "assets/audio/teamo/",
+        "extension": ".mp3",
+        "cantidad": 100,
+        "frases": [
+          "-Español-\nTe amo",
+          "-Inglés-\nI love you",
+          "-Francés-\nJe t'aime",
+          "-Italiano-\nTi amo",
+          "-Portugués-\nEu te amo",
+          "-Alemán-\nIch liebe dich",
+          "-Japonés-\n愛してる",
+          "-Coreano-\n사랑해",
+          "-Chino mandarín-\n我爱你",
+          "-Ruso-\nЯ тебя люблю",
+          "-Árabe-\nأحبك",
+          "-Griego-\nΣ' αγαπώ",
+          "-Turco-\nSeni seviyorum",
+          "-Holandés-\nIk hou van jou",
+          "-Sueco-\nJag älskar dig",
+          "-Noruego-\nJeg elsker deg",
+          "-Danés-\nJeg elsker dig",
+          "-Finlandés-\nRakastan sinua",
+          "-Polaco-\nKocham cię",
+          "-Checo-\nMiluji tě",
+          "-Eslovaco-\nĽúbim ťa",
+          "-Húngaro-\nSzeretlek",
+          "-Rumano-\nTe iubesc",
+          "-Búlgaro-\nОбичам те",
+          "-Ucraniano-\nЯ тебе кохаю",
+          "-Serbio-\nВолим те",
+          "-Chichewa-\nNdimakukonda",
+          "-Luganda-\nNkwagala",
+          "-Esloveno-\nLjubim te",
+          "-Albanés-\nTë dua",
+          "-Islandés-\nÉg elska þig",
+          "-Irlandés-\nTá grá agam duit",
+          "-Galés-\nRwy'n dy garu di",
+          "-Latín-\nTe amo",
+          "-Hebreo-\nאני אוהב אותך",
+          "-Persa-\nدوستت دارم",
+          "-Hindi-\nमैं तुमसे प्यार करता हूँ",
+          "-Urdu-\nمیں تم سے محبت کرتا ہوں",
+          "-Bengalí-\nআমি তোমাকে ভালোবাসি",
+          "-Punyabí-\nਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+          "-Tamil-\nநான் உன்னை காதலிக்கிறேன்",
+          "-Telugu-\nనేను నిన్ను ప్రేమిస్తున్నాను",
+          "-Malayalam-\nഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+          "-Tailandés-\nฉันรักคุณ",
+          "-Vietnamita-\nAnh yêu em",
+          "-Indonesio-\nAku cinta kamu",
+          "-Malayo-\nSaya cinta padamu",
+          "-Filipino-\nMahal kita",
+          "-Javanés-\nAku tresna karo kowe",
+          "-Birmano-\nမင်းကိုချစ်တယ်",
+          "-Nepalí-\nम तिमीलाई माया गर्छु",
+          "-Suajili-\nNakupenda",
+          "-Zulú-\nNgiyakuthanda",
+          "-Xhosa-\nNdiyakuthanda",
+          "-Afrikáans-\nEk is lief vir jou",
+          "-Yoruba-\nMo nífẹ̀ẹ́ rẹ",
+          "-Igbo-\nA hụrụ m gị n'anya",
+          "-Hausa-\nIna son ka",
+          "-Amhárico-\nእወድሃለሁ",
+          "-Somalí-\nWaan ku jeclahay",
+          "-Malgache-\nTiako ianao",
+          "-Maorí-\nAroha ahau ki a koe",
+          "-Hawaiano-\nAloha au iā ʻoe",
+          "-Samoano-\nOu te alofa ia te oe",
+          "-Tongano-\nʻOku ou ʻofa atu kiate koe",
+          "-Fiyiano-\nAu domoni iko",
+          "-Quechua-\nKuyayki",
+          "-Aimara-\nMunsma",
+          "-Guaraní-\nRohayhu",
+          "-Náhuatl-\nNimitztlazohtla",
+          "-Maya yucateco-\nIn yaakumech",
+          "-Vasco-\nMaite zaitut",
+          "-Catalán-\nT'estimo",
+          "-Gallego-\nQuérote",
+          "-Luxemburgués-\nEch hunn dech gär",
+          "-Estonio-\nMa armastan sind",
+          "-Letón-\nEs tevi mīlu",
+          "-Lituano-\nAš tave myliu",
+          "-Macedonio-\nТе сакам",
+          "-Bielorruso-\nЯ цябе кахаю",
+          "-Georgiano-\nმიყვარხარ",
+          "-Armenio-\nԵս քեզ սիրում եմ",
+          "-Kazajo-\nМен сені сүйемін",
+          "-Uzbeko-\nMen seni sevaman",
+          "-Azerí-\nMən səni sevirəm",
+          "-Mongol-\nБи чамд хайртай",
+          "-Tibetano-\nང་ཁྱེད་ལ་དགའ།",
+          "-Lao-\nຂ້ອຍຮັກເຈົ້າ",
+          "-Jemer-\nខ្ញុំស្រឡាញ់អ្នក",
+          "-Cantonés-\n我愛你",
+          "-Criollo haitiano-\nMwen renmen ou",
+          "-Papiamento-\nMi stima bo",
+          "-Esperanto-\nMi amas vin",
+          "-Yidis-\nאיך האָב דיך ליב",
+          "-Sánscrito-\nत्वाम् प्रेम करोमि",
+          "-Kurdo-\nEz ji te hez dikim",
+          "-Pastún-\nزه تا سره مینه لرم",
+          "-Tártaro-\nМин сине яратам",
+          "-Córnico-\nMy a'th kar",
+          "-Bretón-\nMe az kar",
+          "-Frisón-\nIk hâld fan dy"
+        ]
+      }
     },
     {
       "dia": 8,
@@ -209,12 +333,34 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 10,
-      "titulo": "Sorpresa del día 10",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Cosas que me recuerdan a ti",
+      "subtitulo": "Apareces en todas partes",
       "forma": "caja",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "detalles",
+      "datos": {
+        "items": [
+          {
+            "icono": "♫",
+            "titulo": "De La Nada(Remix) – Rokero, Luar La L, Juhn & De La Rose",
+            "texto": "Porque cada vez que la escucho pienso en ti. Tiene algo que me recuerda a lo mucho que me gustas, sera por que cuando lo nuestro empezaba esa canción estaba muy presente, te amo tanto mi amorcito."
+          },
+          {
+            "icono": "⋆｡ ﾟ☁︎｡ ⋆｡ ﾟ☀︎｡ ⋆｡ ﾟ",
+            "titulo": "Los atardeceres",
+            "texto": "Porque cuando veo un cielo bonito me acuerdo a ese dia en Oxapampa con el cielo tan bonito y cada vez que veo el cielo despejado me dan ganas de estar contigo y cuando veo los atardeceres quiero compartirlos contigo. Siempre pienso en lo lindo que sería tenerte a mi lado para disfrutar cada mínima cosita juntos."
+          },
+          {
+            "icono": "✦",
+            "titulo": "Las parejas que veo por ahí",
+            "texto": "Porque a veces veo a dos personas compartiendo un momento bonito y me acuerdo de nosotros, de nuestras salidas, nuestras conversaciones y de todas esas pequeñas cosas que hemos vivido y las que nos faltan por vivir."
+          },
+          {
+            "icono": "❧",
+            "titulo": "Las pequeñas cosas bonitas",
+            "texto": "Porque cuando encuentro algo que me parece bonito o curioso, muchas veces mi primer pensamiento es enseñártelo. Supongo que hasta en los detalles más pequeños encuentro una razón para acordarme de ti, lo eres todo para mi, mi niña."
+          }
+        ]
+      }
     },
     {
       "dia": 11,

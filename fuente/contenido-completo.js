@@ -30,7 +30,19 @@ window.DICIEMBRE_CONTIGO = {
     modoDemo: false,
 
     /* Ruta de la canción ambiental (déjala vacía si aún no la eliges). */
-    musicaAmbiental: "assets/audio/musica-ambiental.mp3",
+    /* Música ambiental: agrega aquí tantas canciones como quieras.
+       Al entrar empieza una al azar; cambia false si quieres que empiece siempre la primera. */
+    musicaAmbiental: [
+      "assets/audio/musicaambiental1.mp3",
+      "assets/audio/musicaambiental2.mp3",
+      "assets/audio/musicaambiental3.mp3",
+    ],
+    nombresMusicaAmbiental1: ["Last Christmas"],
+    nombresMusicaAmbiental2: ["Jingle Bells"],
+    nombresMusicaAmbiental3: ["Rockin' Around The Christmas Tree"],
+    musicaAmbientalAleatoria: true,
+    /* Abre también este día aunque aún no llegue su fecha. */
+    abrirHasta: 10,
     volumenInicial: 0.5,
 
     clic: {
@@ -212,15 +224,15 @@ window.DICIEMBRE_CONTIGO = {
           "-Rumano-\nTe iubesc",
           "-Búlgaro-\nОбичам те",
           "-Ucraniano-\nЯ тебе кохаю",
-          "-Croata-\nVolim te",
           "-Serbio-\nВолим те",
+          "-Chichewa-\nNdimakukonda",
           "-Luganda-\nNkwagala",
           "-Esloveno-\nLjubim te",
           "-Albanés-\nTë dua",
           "-Islandés-\nÉg elska þig",
           "-Irlandés-\nTá grá agam duit",
           "-Galés-\nRwy'n dy garu di",
-          "-Latín-\nTe amo",
+          "-Latín-\nTe amo",  
           "-Hebreo-\nאני אוהב אותך",
           "-Persa-\nدوستت دارم",
           "-Hindi-\nमैं तुमसे प्यार करता हूँ",
@@ -352,27 +364,27 @@ window.DICIEMBRE_CONTIGO = {
         items: [
           {
             icono: "♫",
-            titulo: "My Kind of Woman – Mac DeMarco",
+            titulo: "De La Nada(Remix) – Rokero, Luar La L, Juhn & De La Rose",
             texto:
-              "Porque cada vez que la escucho pienso en ti. Tiene algo que me recuerda a lo mucho que me gustas y a esa forma tan tuya de hacer que alguien se vuelva especial.",
+              "Porque cada vez que la escucho pienso en ti. Tiene algo que me recuerda a lo mucho que me gustas, sera por que cuando lo nuestro empezaba esa canción estaba muy presente, te amo tanto mi amorcito.",
           },
           {
             icono: "⋆｡ ﾟ☁︎｡ ⋆｡ ﾟ☀︎｡ ⋆｡ ﾟ",
             titulo: "Los atardeceres",
             texto:
-              "Porque cuando veo un cielo bonito, me dan ganas de compartirlo contigo. Siempre pienso en lo lindo que sería tenerte a mi lado para disfrutarlo juntos.",
+              "Porque cuando veo un cielo bonito me acuerdo a ese dia en Oxapampa con el cielo tan bonito y cada vez que veo el cielo despejado me dan ganas de estar contigo y cuando veo los atardeceres quiero compartirlos contigo. Siempre pienso en lo lindo que sería tenerte a mi lado para disfrutar cada mínima cosita juntos.",
           },
           {
             icono: "✦",
             titulo: "Las parejas que veo por ahí",
             texto:
-              "Porque a veces veo a dos personas compartiendo un momento bonito y me acuerdo de nosotros, de nuestras salidas, nuestras conversaciones y de todas esas pequeñas cosas que hemos vivido.",
+              "Porque a veces veo a dos personas compartiendo un momento bonito y me acuerdo de nosotros, de nuestras salidas, nuestras conversaciones y de todas esas pequeñas cosas que hemos vivido y las que nos faltan por vivir.",
           },
           {
             icono: "❧",
             titulo: "Las pequeñas cosas bonitas",
             texto:
-              "Porque cuando encuentro algo que me parece bonito o curioso, muchas veces mi primer pensamiento es enseñártelo. Supongo que hasta en los detalles más pequeños encuentro una razón para acordarme de ti.",
+              "Porque cuando encuentro algo que me parece bonito o curioso, muchas veces mi primer pensamiento es enseñártelo. Supongo que hasta en los detalles más pequeños encuentro una razón para acordarme de ti, lo eres todo para mi, mi niña.",
           },
         ],
       },

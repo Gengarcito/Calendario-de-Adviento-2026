@@ -21,7 +21,7 @@ Si un archivo falta, se muestra un marco elegante con «[Imagen pendiente]» en 
 
 | Archivo | Uso |
 |---|---|
-| `musica-ambiental.mp3` | Música de fondo (se reproduce tras pulsar «ABRIR MI REGALO») |
+| `musicaambiental1.mp3` | Música ambiental 1 (fondo). Agrega `musicaambiental2.mp3`, etc., y regístrala en `fuente/contenido-completo.js` |
 | `cancion-dia-04.mp3` | Canción del día 4 |
 | `voz-dia-07.mp3` | Audio grabado del día 7 |
 | `cancion-dia-13.mp3` | Canción del día 13 |

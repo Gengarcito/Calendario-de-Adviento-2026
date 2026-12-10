@@ -182,7 +182,7 @@ y guarda la URL como secreto `NETLIFY_BUILD_HOOK` en GitHub.
 - [ ] Reemplazar todos los `[textos entre corchetes]` en `fuente/contenido-completo.js`.
 - [ ] Subir las fotos y audios a `assets/` con los nombres indicados.
 - [ ] Confirmar fecha y hora de la reserva en `configuracion.reserva`.
-- [ ] Elegir la canción ambiental y colocarla en `assets/audio/musica-ambiental.mp3`.
+- [ ] Elegir la canción ambiental y colocarla en `assets/audio/musicaambiental1.mp3` (agrega `musicaambiental2.mp3`, etc., si quieres más y regístralas en `fuente/contenido-completo.js`).
 - [ ] `modoDemo: false`.
 - [ ] Repo privado + build hook programado.
 - [ ] Probar en celular y computadora.
