@@ -846,13 +846,36 @@
             (x.extension || ".mp3")
           );
         };
+        /* Corazón de 100 casillas: 14 columnas x 11 filas.
+           Cada lista indica qué columnas tienen casilla en esa fila. */
+        const CORAZON = [
+          [3, 4, 5, 10, 11, 12],
+          [2, 3, 4, 5, 6, 9, 10, 11, 12, 13],
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          [4, 5, 6, 7, 8, 9, 10, 11],
+          [5, 6, 7, 8, 9, 10],
+          [6, 7, 8, 9],
+          [7, 8],
+        ];
+        const CORAZON_POS = [];
+        CORAZON.forEach((columnas, fila) =>
+          columnas.forEach((col) => CORAZON_POS.push([fila + 1, col])),
+        );
+
         const casillas = Array.from(
           { length: total },
           (_, i) => {
             const texto = fraseDe(i);
+            const pos = CORAZON_POS[i];
             return (
               '<button class="teamo-btn" data-i="' +
               (i + 1) +
+              '" style="' +
+              (pos ? "grid-row:" + pos[0] + ";grid-column:" + pos[1] : "") +
               '" data-audio="' +
               esc(audioDe(i + 1)) +
               '" aria-label="' +

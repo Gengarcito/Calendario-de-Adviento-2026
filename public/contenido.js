@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 10,
+    "abrirHasta": 11,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -364,12 +364,44 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 11,
-      "titulo": "Sorpresa del día 11",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Mis pequeñas cosas favoritas de ti",
+      "subtitulo": "Los detalles que más me gustan",
       "forma": "ventana",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "tarjetas",
+      "datos": {
+        "items": [
+          {
+            "simbolo": "✦",
+            "titulo": "Cuando te arreglas el cabello",
+            "texto": "Me gusta observar esos pequeños momentos en los que acomodas tu cabellito luego de haberte despeinado .No sé por qué, pero hasta esos gestos tan sencillos tuyos me parecen bonitos."
+          },
+          {
+            "simbolo": "❧",
+            "titulo": "Tu vocecita",
+            "texto": "Me gusta escucharte, cómo suenas cuando estás feliz, cuando me cuentas algo emocionada o incluso cuando estás renegando. Cada una de esas formas tiene algo que me gusta muchio."
+          },
+          {
+            "simbolo": "♡",
+            "titulo": "Cuando te emocionas contando algo",
+            "texto": "Me encanta cuando hablas de algo que te gusta y empiezas a contarme todos los detalles. Me gusta prestarte atención y ver esa emoción con la que compartes tus cosas conmigo."
+          },
+          {
+            "simbolo": "✧",
+            "titulo": "Tus gestitos",
+            "texto": "Esas expresiones kawais que haces con tu carita, tus miradas y los movimientos que tienes cuando hablas. Son pequeñas cosas que quizás haces sin darte cuenta pero que a mí me parecen preciosas, muy onichans y me gutan muchio mi vida."
+          },
+          {
+            "simbolo": "☾",
+            "titulo": "Cuando te pones consentida",
+            "texto": "Me gusta cuando keles mimos, atención y que te engrían. Me nace consentirte, darte cariño y hacerte sentir como la niña bonita que eres."
+          },
+          {
+            "simbolo": "✿",
+            "titulo": "Tus ocurrencias inesperadas",
+            "texto": "A veces sales con cada cosa que no puedo evitar reírme. Me encanta que tengas esos momentos tan tuyos que hacen que hasta una conversación cualquiera sea divertida."
+          }
+        ]
+      }
     },
     {
       "dia": 12,
