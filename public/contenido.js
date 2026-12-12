@@ -405,12 +405,35 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 12,
-      "titulo": "Sorpresa del día 12",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Otras canciones para ti",
+      "subtitulo": "Te las dedico",
       "forma": "caja",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "cancion",
+      "datos": {
+        "canciones": [
+          {
+            "titulo": "Emociones",
+            "artista": "Hades66",
+            "portada": "assets/fotos/portada-cancion-07.jpg",
+            "archivo": "assets/audio/cancion-dia-13-01.mp3",
+            "porque": "Como no iba a poner esta canción, una canción que siempre quise dedicar y cada que la escucho pienso en ti mi vida. A veces hay sentimientos que son difíciles de explicar con palabras, pero que se hacen presentes en cada recuerdo, pensamiento y momento compartido. Quise incluirla porque hay cosas que siento y que quizás no siempre sé expresar de la mejor manera, pero que tienen un lugar muy especial dentro de mí."
+          },
+          {
+            "titulo": "Enigmática",
+            "artista": "MALDITO ANTISOCIAL",
+            "portada": "assets/fotos/portada-cancion-08.jpg",
+            "archivo": "assets/audio/cancion-dia-13-02.mp3",
+            "porque": "Elegí esta canción porque de alguna manera, me recuerda a ti. A esa forma tan especial que tienes de llamar mi atención, a lo mucho que me gusta observarte y a todos esos pequeños detalles que te hacen ser tú. Me gusta especialmente porque transmite esa sensación de querer quedarme un ratito más contigo, de disfrutar tu compañía y de no querer que ciertos momentos terminen. Para mí tienes algo que no sé explicar del todo, algo que simplemente te hace especial."
+          },
+          {
+            "titulo": "YOKO",
+            "artista": "Alvaro Diaz",
+            "portada": "assets/fotos/portada-cancion-09.jpg",
+            "archivo": "assets/audio/cancion-dia-13-03.mp3",
+            "porque": "Te dedicaría esta canción porque tiene ese estilo y esa vibra que me hacen pensar en ti. Me gusta la idea de dedicarte una canción que me recuerde a tu esencia, a lo mucho que puedes llamar mi atención y a esa sensación de querer compartir momentos contigo, de querer todo contigo mi niña. Además, tiene algo especial que hace que quiera relacionarla contigo cada vez que la escucho."
+          }
+        ]
+      }
     },
     {
       "dia": 13,

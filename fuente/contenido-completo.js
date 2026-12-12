@@ -438,18 +438,6 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 12,
-      titulo: "Un regalo virtual",
-      subtitulo: "Ábrelo con cuidado",
-      forma: "caja",
-      tipo: "regalo",
-      datos: {
-        texto:
-          "[Describe aquí el regalo digital y escribe la dedicatoria que lo acompaña.]",
-        imagen: "assets/fotos/regalo-dia-12.jpg",
-      },
-    },
-    {
-      dia: 13,
       titulo: "Otras canciones para ti",
       subtitulo: "Te las dedico",
       forma: "caja",
@@ -481,6 +469,18 @@ window.DICIEMBRE_CONTIGO = {
               "Te dedicaría esta canción porque tiene ese estilo y esa vibra que me hacen pensar en ti. Me gusta la idea de dedicarte una canción que me recuerde a tu esencia, a lo mucho que puedes llamar mi atención y a esa sensación de querer compartir momentos contigo, de querer todo contigo mi niña. Además, tiene algo especial que hace que quiera relacionarla contigo cada vez que la escucho.",
           },
         ],
+      },
+    },
+    {
+      dia: 13,
+      titulo: "Un regalo virtual",
+      subtitulo: "Ábrelo con cuidado",
+      forma: "caja",
+      tipo: "regalo",
+      datos: {
+        texto:
+          "[Describe aquí el regalo digital y escribe la dedicatoria que lo acompaña.]",
+        imagen: "assets/fotos/regalo-dia-12.jpg",
       },
     },
     {
