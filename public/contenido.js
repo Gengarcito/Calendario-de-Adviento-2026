@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 11,
+    "abrirHasta": 13,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [

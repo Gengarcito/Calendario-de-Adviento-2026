@@ -42,7 +42,7 @@ window.DICIEMBRE_CONTIGO = {
     nombresMusicaAmbiental3: ["Rockin' Around The Christmas Tree"],
     musicaAmbientalAleatoria: true,
     /* Abre también este día aunque aún no llegue su fecha. */
-    abrirHasta: 11,
+    abrirHasta: 13,
     volumenInicial: 0.5,
 
     clic: {
