@@ -437,12 +437,14 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 13,
-      "titulo": "Sorpresa del día 13",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Un regalo virtual",
+      "subtitulo": "Ábrelo con cuidado",
       "forma": "caja",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "regalo",
+      "datos": {
+        "texto": "Holaaaa, mamitaaa. Somos tus pequeñitos, tus niños y queríamos decirte que esperamos que estés disfrutando mucho de todas las sorpresitas que te ha preparado papita. Queremos que sepas que te amamos muchísimo y que siempre seremos tus hijitos, sin importar cuánto tiempo pase. Esperamos seguir compartiendo muchísimos momentitos contigo y que nunca olvides lo importante que eres para nosotros. Te mandamos muchos besitos y abracitos, mamita. ¡Te amamos muchoooo!🐧❤️",
+        "imagen": "assets/fotos/regalo-dia-13.jpg"
+      }
     },
     {
       "dia": 14,

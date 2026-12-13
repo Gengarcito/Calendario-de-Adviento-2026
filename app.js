@@ -632,8 +632,8 @@
             "</div>" +
             '<div class="contenido-regalo" id="contenido-regalo">' +
             (x.imagen
-              ? '<div style="max-width:420px;margin:0 auto 20px">' +
-                imgTag(x.imagen, "Regalo") +
+              ? '<div class="regalo-imagen">' +
+                imgTag(x.imagen, "Regalo", "regalo-img") +
                 "</div>"
               : "") +
             parrafos(Array.isArray(x.texto) ? x.texto : [x.texto]) +
