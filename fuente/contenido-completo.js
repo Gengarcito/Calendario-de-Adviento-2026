@@ -42,7 +42,7 @@ window.DICIEMBRE_CONTIGO = {
     nombresMusicaAmbiental3: ["Rockin' Around The Christmas Tree"],
     musicaAmbientalAleatoria: true,
     /* Abre también este día aunque aún no llegue su fecha. */
-    abrirHasta: 13,
+    abrirHasta: 14,
     volumenInicial: 0.5,
 
     clic: {
@@ -485,15 +485,15 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 14,
-      titulo: "Si pudiera repetir un momento",
-      subtitulo: "Volvería a vivirlo contigo",
+      titulo: "Si hoy sigo aquí, es porque te amo",
+      subtitulo: "Y si pudiera elegir, seguiría eligiéndote a ti.",
       forma: "adorno",
       tipo: "mensaje",
       datos: {
         parrafos: [
-          "[Escribe el recuerdo que te gustaría volver a vivir y la razón por la que lo elegirías.]",
+          "Mi amorcito, sabes? A veces me pongo a pensar en lo bonito que es que todavía pueda compartir momentos contigo, seguir conociéndote, escucharte, saber de tus días y tener la oportunidad de demostrarte todo el cariño que siento por ti. Quizás para algunas personas sean cosas pequeñas, pero para mí significan muchísimo, porque cuando se trata de ti, hasta los momentos más sencillos se convierten en algo que quiero guardar conmigo. Quiero que sepas que eres muchí simo más de lo que a veces consigo expresar con palabras. Te amo por ser tú, por tu forma de ser, por cada una de tus ocurrencias, por tus ojitos, por tu sonrisa y por todas esas pequeñas cosas que hacen que seas la niña de la que me enamoré. No necesito que seas perfecta ni que todos los días sean maravillosos. Te quiero en tus diferentes facetas, en tus días buenos y también en aquellos en los que quizás no te sientas tan bien. Y hay algo que también quiero decirte de corazón: perdóname por haber tenido que abrir los ojos cuando te perdí, mi vida. Me duele pensar en las cosas que pude haber hecho diferente y en las veces que quizás no supe demostrarte todo lo que significabas para mí. No quiero que mis palabras se queden solamente en eso. Déjame demostrarte que de verdad te amo con todo mi ser, mi amor. Quiero que puedas sentirlo también en mis acciones, en mis detalles y en la manera en la que te cuido y te quiero cada día. No sabes cuánto deseo seguir compartiendo cositas contigo, seguir creando recuerdos, conocer nuevas partes de ti, acompañarte en tus sueños y estar presente en esos pequeños momentos que forman parte de la vida. No te prometo que todo será perfecto, pero sí quiero poner de mi parte para hacer las cosas bien y darte un amor que puedas sentir, no solamente escuchar. Gracias por seguir aquí, por permitirme compartir este pedacito de tu vida y por cada oportunidad de demostrarte cuánto te amo. Si hay algo que tengo claro es que eres una personita a la que quiero muchísimo y que no quiero dejar de hacerle saber lo especial que es para mí. Te amo con todo mi ser, mi niña. Y si me permites seguir compartiendo este camino contigo, quiero aprovechar cada oportunidad para hacerte sentir lo mucho que significas para mí. Te amo con toda mi alma, todo mi ser y todo mi corazón🐧❤️",
         ],
-        firma: "[Tu nombre]",
+        firma: "Papita",
       },
     },
     {
@@ -557,13 +557,16 @@ window.DICIEMBRE_CONTIGO = {
       tipo: "planes",
       datos: {
         parrafos: [
-          "[Escribe aquí un mensaje sobre el futuro que imaginas con ella.]",
+          "Hay muchísimas cosas que me gustaría vivir contigo mi amorcito. Planes que tengo en mente, lugares que quisiera conocer a tu lado y experiencias que me encantaría compartir contigo. No necesariamente tienen que ser cosas extraordinarias porque he aprendido que incluso los momentos más sencillos pueden convertirse en recuerdos preciosos cuando los comparto contigo. Me gustaría seguir descubriendo lugares, probar cosas nuevas, reírnos por cualquier tontería y tener muchísimas historias que algún día podamos recordar juntitos. No sé exactamente qué nos espera más adelante, pero hay muchas experiencias que me haría ilusión vivir contigo.",
         ],
         items: [
-          "[Experiencia 1 que te gustaría compartir]",
-          "[Experiencia 2 que te gustaría compartir]",
-          "[Experiencia 3 que te gustaría compartir]",
-          "[Experiencia 4 que te gustaría compartir]",
+          "Ir a un concierto juntos",
+          "Hacer un viaje juntos",
+          "Tener una noche de películas y dormir abrazaditos.",
+          "Cocinar algo juntos",
+          "Pasar una Navidad juntos",
+          "Conocer muchos restaurantes y probar comiditas nuevas.",
+          "Ir a la playa y ver juntos el amanecer.",
         ],
       },
     },
