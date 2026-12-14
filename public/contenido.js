@@ -448,12 +448,16 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 14,
-      "titulo": "Sorpresa del día 14",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Si pudiera repetir un momento",
+      "subtitulo": "Volvería a vivirlo contigo",
       "forma": "adorno",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "mensaje",
+      "datos": {
+        "parrafos": [
+          "[Escribe el recuerdo que te gustaría volver a vivir y la razón por la que lo elegirías.]"
+        ],
+        "firma": "[Tu nombre]"
+      }
     },
     {
       "dia": 15,
