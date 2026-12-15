@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 14,
+    "abrirHasta": 15,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -461,12 +461,14 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 15,
-      "titulo": "Sorpresa del día 15",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Un juego para nosotros",
+      "subtitulo": "Quince palabras, muchos recuerdos",
       "forma": "sobre",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "juego",
+      "datos": {
+        "archivo": "assets/juegos/crucigrama.html",
+        "parrafos": []
+      }
     },
     {
       "dia": 16,
