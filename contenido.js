@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 16,
+    "abrirHasta": 17,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -486,12 +486,30 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 17,
-      "titulo": "Sorpresa del día 17",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Nuestra pequeña galería",
+      "subtitulo": "Algunas fotos que guardo con cariño",
       "forma": "paquete",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "galeria",
+      "datos": {
+        "imagenes": [
+          {
+            "imagen": "assets/fotos/galeria-01.jpg",
+            "pie": "Nuestras llamaditas largas, eran las mejores, extraño esas llamadas."
+          },
+          {
+            "imagen": "assets/fotos/galeria-02.jpg",
+            "pie": "Nuestra primera saliditaa, tuvimos a kiwi, ame mi cuadrito 🐧💓. "
+          },
+          {
+            "imagen": "assets/fotos/galeria-03.jpg",
+            "pie": "Nuestra playlist compartida de spotify"
+          },
+          {
+            "imagen": "assets/fotos/galeria-04.jpg",
+            "pie": "Aca hice un pequeño collage con otras fotos muy especiales para mí y espero para ti también mi amorcito."
+          }
+        ]
+      }
     },
     {
       "dia": 18,
