@@ -535,7 +535,7 @@ window.DICIEMBRE_CONTIGO = {
           },
           {
             imagen: "assets/fotos/galeria-02.jpg",
-            pie: "Nuestra primera saliditaa, tuvimos a kiwi, ame mi cuadrito 🐧💓. ",
+            pie: "Nuestra segunda saliditaaaa, en la primera tuvimos a kiwi y en la segunda me diste mis cartitas ame todo. ",
           },
           {
             imagen: "assets/fotos/galeria-03.jpg",
