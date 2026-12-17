@@ -91,6 +91,12 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);gap:10px}.side{grid-template-columns:1fr}.card{padding:14px}.clues-card{max-height:320px}.clue{font-size:12px;padding:8px 10px}.hero{padding-bottom:12px}}
 @media(max-width:620px){main{padding:12px 8px 16px}.card{padding:10px;border-radius:12px}.clues-card{max-height:300px}.layout{gap:8px}.board-head{margin-bottom:8px}.board-head .sub{font-size:11px}.pill{font-size:9px;padding:5px 7px}.grid{gap:1px;padding:2px}.cell{font-size:clamp(8px,2.4vw,14px)}.cell .num{font-size:5px;top:0;left:1px}.clue{font-size:11px;padding:7px 8px;line-height:1.25}.clue-group{margin-top:10px}.clue-group h3{font-size:12px;margin-bottom:6px}.stat-grid{gap:5px;margin:8px 0}.stat{padding:7px}.stat span{font-size:9px}.stat strong{font-size:16px}.input-line{margin-top:8px;gap:5px}.btn{padding:8px 9px;font-size:11px}.field{padding:7px 8px;font-size:11px}.hero h1{font-size:clamp(20px,5.5vw,30px)}.hero p{font-size:12px}.eyebrow{font-size:10px}.hero{padding-bottom:8px}.ornament{display:none}.streak-message{font-size:14px;padding:8px 10px}.footer{font-size:10px;padding-bottom:4px}}
 @media(max-width:400px){.layout{grid-template-columns:minmax(0,1.4fr) minmax(100px,.6fr);gap:6px}.clues-card{max-height:280px}.clue{font-size:10px;padding:6px}.card{padding:6px}.stat strong{font-size:14px}.btn{padding:7px 6px;font-size:10px}}
+/* Móvil: campo de letra siempre visible y sin zoom al enfocar */
+@media(max-width:620px){
+  #game-entry{position:sticky;bottom:0;z-index:5;background:rgba(13,28,44,.96);padding:8px;border-radius:10px;margin-top:10px}
+  #letter-input{font-size:16px}
+  #game-entry .btn{font-size:13px;padding:10px 12px}
+}
 </style>
 </head>
 <body>
@@ -127,7 +133,7 @@ main{max-width:1180px;margin:auto;padding:26px 18px 30px}
         </div>
         <div id="game-entry" class="input-line">
           <label for="letter-input" class="hidden">Escribe una letra en la casilla seleccionada</label>
-          <input id="letter-input" class="field" maxlength="1" autocomplete="off" autocapitalize="characters" placeholder="Toca una casilla y escribe aquí en el móvil">
+          <input id="letter-input" class="field" maxlength="1" autocomplete="off" autocapitalize="characters" inputmode="text" enterkeyhint="done" placeholder="Toca una casilla y escribe aquí en el móvil">
           <button id="toggle-direction" class="btn" title="Cambiar dirección">↔ / ↕</button>
           <button id="erase" class="btn" title="Borrar letra">⌫</button>
         </div>
@@ -280,8 +286,10 @@ function selectCell(i,toggle=false){
  if(toggle&&selected===i&&available.length>1){let next=available.find(p=>p.dir!==dir);if(next){active=next.id;dir=next.dir}}
  else{let preferred=available.find(p=>p.id===active)||available.find(p=>p.dir===dir)||available[0];active=preferred.id;dir=preferred.dir}
  selected=i;paint();renderClues();focusCell(i);
+ if(ES_MOVIL)setTimeout(()=>$("letter-input").focus({preventScroll:true}),0);
 }
-function focusCell(i){selected=i;paint();if(mode==="game")$("grid").children[i]?.focus({preventScroll:true})}
+const ES_MOVIL = matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function focusCell(i){selected=i;paint();if(mode==="game"&&!ES_MOVIL)$("grid").children[i]?.focus({preventScroll:true})}
 function locked(i){return placed.some(p=>completedSet.has(p.id)&&p.cells.includes(i))}
 function nextEditable(p,from,step){for(let k=from+step;k>=0&&k<p.cells.length;k+=step)if(!locked(p.cells[k]))return p.cells[k];return null}
 function typeLetter(raw){
@@ -291,6 +299,7 @@ function typeLetter(raw){
  if(locked(selected)){let next=nextEditable(p,p.cells.indexOf(selected)-1,1);if(next===null)return;focusCell(next)}
  let at=p.cells.indexOf(selected);values[selected]=letter;refreshLetters();validate();
  if(mode==="game"&&active===p.id){let next=nextEditable(p,at,1);if(next!==null)focusCell(next)}
+ if(ES_MOVIL)setTimeout(()=>$("letter-input").focus({preventScroll:true}),0);
  $("letter-input").value="";
 }
 function erase(backward=false){if(mode!=="game"||selected<0)return;let p=placed.find(x=>x.id===active);if(!p||completedSet.has(p.id))return;let at=p.cells.indexOf(selected),target=selected;if(backward&&!values[target])target=nextEditable(p,at,-1);if(target===null||locked(target))return;values[target]="";refreshLetters();validate();if(backward)focusCell(target)}

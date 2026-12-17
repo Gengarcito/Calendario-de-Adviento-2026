@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 15,
+    "abrirHasta": 16,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -472,12 +472,17 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 16,
-      "titulo": "Sorpresa del día 16",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Hoy quiero sacarte una sonrisa",
+      "subtitulo": "Los niños te querian saludar",
       "forma": "ventana",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "video",
+      "datos": {
+        "titulo": "Un video para ti",
+        "archivo": "assets/video/char.mp4",
+        "parrafos": [
+          "Los niños te aman mucho y io te amo a ti mi vida, son nuestros hijitos y por ellos tambien debemos luchar para estar juntitos 🐧💓✨."
+        ]
+      }
     },
     {
       "dia": 17,

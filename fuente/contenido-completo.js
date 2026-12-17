@@ -42,7 +42,7 @@ window.DICIEMBRE_CONTIGO = {
     nombresMusicaAmbiental3: ["Rockin' Around The Christmas Tree"],
     musicaAmbientalAleatoria: true,
     /* Abre también este día aunque aún no llegue su fecha. */
-    abrirHasta: 15,
+    abrirHasta: 16,
     volumenInicial: 0.5,
 
     clic: {
@@ -510,16 +510,15 @@ window.DICIEMBRE_CONTIGO = {
     {
       dia: 16,
       titulo: "Hoy quiero sacarte una sonrisa",
-      subtitulo: "Es todo lo que pido",
+      subtitulo: "Los niños te querian saludar",
       forma: "ventana",
       tipo: "video",
       datos: {
         titulo: "Un video para ti",
         archivo: "assets/video/char.mp4",
         parrafos: [
-          "[Escribe aquí la nota divertida, el chiste, o el detalle gracioso que la hará sonreír.]",
+          "Los niños te aman mucho y io te amo a ti mi vida, son nuestros hijitos y por ellos tambien debemos luchar para estar juntitos 🐧💓✨.",
         ],
-        imagen: "assets/fotos/dia-16-sonrisa.jpg",
       },
     },
     {
@@ -532,19 +531,19 @@ window.DICIEMBRE_CONTIGO = {
         imagenes: [
           {
             imagen: "assets/fotos/galeria-01.jpg",
-            pie: "[Descripción de la foto 1]",
+            pie: "Nuestras llamaditas largas, eran las mejores, extraño esas llamadas.",
           },
           {
             imagen: "assets/fotos/galeria-02.jpg",
-            pie: "[Descripción de la foto 2]",
+            pie: "Nuestra primera saliditaa, tuvimos a kiwi, ame mi cuadrito 🐧💓. ",
           },
           {
             imagen: "assets/fotos/galeria-03.jpg",
-            pie: "[Descripción de la foto 3]",
+            pie: "Nuestra playlist compartida de spotify",
           },
           {
             imagen: "assets/fotos/galeria-04.jpg",
-            pie: "[Descripción de la foto 4]",
+            pie: "Aca hice un pequeño collage con otras fotos muy especiales para mí y espero para ti también mi amorcito.",
           },
         ],
       },
@@ -586,19 +585,19 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 20,
-      titulo: "Pequeñas cosas que quisiera compartir contigo",
-      subtitulo: "Lo sencillo también es todo",
+      titulo: "Todavía hay tanto de ti que quiero conocer",
+      subtitulo: "Quiero seguir descubriéndote",
       forma: "ventana",
       tipo: "planes",
       datos: {
         parrafos: [
-          "[Escribe aquí por qué los planes sencillos son tus favoritos cuando están con ella.]",
+          "A veces pienso que, por mucho que conozca de ti, siempre habrá algo nuevo que descubrir. Todavía hay muchísimas historias que quisiera escuchar, sueños que quisiera conocer, gustos tuyos que quizás aún no conozco y tantas cosas que me gustaría que compartieras conmigo. No quiero quedarme solamente con lo que ya sé de ti, también quiero seguir conociendo a la Hillary de hoy, descubrir cómo cambias, qué cosas te emocionan, qué nuevos sueños tienes y todas esas pequeñas partes de ti que todavía no he tenido la oportunidad de conocer. Porque quererte también es tener curiosidad por tu mundo, por lo que piensas, por lo que sientes y por todo aquello que te hace ser tú.",
         ],
         items: [
-          "[Plan sencillo 1: caminar sin rumbo]",
-          "[Plan sencillo 2: cocinar juntos]",
-          "[Plan sencillo 3: ver películas en casa]",
-          "[Plan sencillo 4: despertar sin prisa]",
+          "Tus sueños: quiero conocer todas esas cosas que deseas conseguir y acompañarte mientras trabajas por ellas.",
+          "Tus recuerdos favoritos: quiero escuchar esas historias de tu infancia y conocer las experiencias que te hicieron ser quien eres.",
+          "Tus nuevos gustos: quiero descubrir nuevas canciones, películas, juegos y todas esas cositas que te gustan.",
+          "Tus pensamientos: quiero saber qué pasa por tu cabecita, qué te ilusiona, qué te preocupa y todas esas cosas que quisieras contarme.",
         ],
       },
     },
