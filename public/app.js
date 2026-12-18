@@ -341,6 +341,8 @@
      --------------------------------------------------------- */
   let audioSorpresa = [];
   let cuentaInterval = null;
+  let escenaInterval = null;
+  let escenaTimeout = null;
   let videoSorpresa = null;
 
   /* Medios sonando (canciones, audios, videos): mientras haya alguno,
@@ -457,6 +459,14 @@
     if (cuentaInterval) {
       clearInterval(cuentaInterval);
       cuentaInterval = null;
+    }
+    if (escenaInterval) {
+      clearInterval(escenaInterval);
+      escenaInterval = null;
+    }
+    if (escenaTimeout) {
+      clearTimeout(escenaTimeout);
+      escenaTimeout = null;
     }
     medioSonando.clear();
     actualizarFondoPorMedios();
@@ -709,9 +719,13 @@
           '<div class="sobre-misterioso" id="sobre-misterioso" role="button" tabindex="0">' +
             '<div class="sello">L</div>' +
             "</div>" +
-            '<p style="font-family:var(--serif);font-style:italic;opacity:.7">Toca el sobre para abrirlo</p>' +
-            '<div class="mensaje-secreto" id="mensaje-secreto">' +
-            parrafos(Array.isArray(x.texto) ? x.texto : [x.texto]) +
+            '<p class="pista-sobre" id="pista-sobre" style="font-family:var(--serif);font-style:italic;opacity:.7">Toca el sobre para abrirlo</p>' +
+            '<div class="mensaje-secreto" id="mensaje-secreto" role="button" tabindex="-1" aria-label="Carta abierta, toca para cerrarla">' +
+            parrafos(
+              Array.isArray(x.parrafos)
+                ? x.parrafos
+                : [x.parrafos || x.texto || ""],
+            ) +
             (x.firma ? '<div class="firma">' + esc(x.firma) + "</div>" : "") +
             "</div>",
         );
@@ -913,6 +927,87 @@
             '"></iframe></div>',
         );
 
+      case "escena": {
+        const nombres = x.nombres || {};
+        const mensajes = Array.isArray(x.mensajes) ? x.mensajes : [];
+        const iconos = ["🌷", "🦋", "🌳", "💌"];
+        const botones = mensajes
+          .map(
+            (m, i) =>
+              '<button class="escena-hotspot" data-i="' +
+              i +
+              '" title="' +
+              esc(m.titulo || "Mensaje") +
+              '">' +
+              esc(m.icono || iconos[i % iconos.length]) +
+              "</button>",
+          )
+          .join("");
+        const mariposas = ["m1", "m2", "m3", "m4"]
+          .map(
+            (c) =>
+              '<span class="mariposa ' +
+              c +
+              '"><i class="ala izq"></i><i class="ala der"></i>' +
+              '<i class="cuerpo"></i></span>',
+          )
+          .join("");
+        const tulipanes = Array.from({ length: 14 }, (_, i) =>
+          '<span class="tulipan t' +
+          (i % 5) +
+          '" style="left:' +
+          (4 + i * 6.6).toFixed(1) +
+          '%;animation-delay:' +
+          (i * 0.23).toFixed(2) +
+          's"><i class="tallo"></i><i class="hoja"></i>' +
+          '<i class="flor"></i></span>',
+        ).join("");
+        return base(
+          d,
+          '<div class="escena-jardin" id="escena-jardin">' +
+            '<div class="cielo"></div><div class="sol"></div>' +
+            '<div class="nubes"><span></span><span></span></div>' +
+            '<div class="suelo"></div>' +
+            '<div class="arbol"><div class="copa">' +
+            '<i class="hoja h1"></i><i class="hoja h2"></i><i class="hoja h3"></i>' +
+            '<i class="hoja h4"></i><i class="hoja h5"></i><i class="hoja h6"></i>' +
+            '</div><div class="ramas"><i></i><i></i></div>' +
+            '<div class="tronco"><b>L</b><small>y</small><b>E</b></div>' +
+            '<span class="mariposa posada"><i class="ala izq"></i>' +
+            '<i class="ala der"></i><i class="cuerpo"></i></span></div>' +
+            '<div class="tulipanes">' +
+            tulipanes +
+            "</div>" +
+            '<div class="mariposas">' +
+            mariposas +
+            "</div>" +
+            '<div class="pareja">' +
+            '<div class="persona chico" title="' +
+            esc(nombres.chico || "Él") +
+            '"><div class="cabeza"><i class="pelo"></i>' +
+            '<i class="ojo izq"></i><i class="ojo der"></i><i class="boca"></i></div>' +
+            '<div class="tronso"></div><i class="brazo izq"></i><i class="brazo der"></i>' +
+            '<i class="pierna izq"></i><i class="pierna der"></i>' +
+            '<i class="zapato izq"></i><i class="zapato der"></i></div>' +
+            '<div class="persona chica" id="escena-chica" title="' +
+            esc(nombres.chica || "Ella") +
+            '"><div class="cabeza"><i class="pelo"></i>' +
+            '<i class="ojo izq"></i><i class="ojo der"></i><i class="boca"></i>' +
+            '<i class="sonrojo"></i></div>' +
+            '<div class="tronso"></div><i class="brazo izq"></i><i class="brazo der"></i>' +
+            '<i class="pierna izq"></i><i class="pierna der"></i>' +
+            '<i class="zapato izq"></i><i class="zapato der"></i></div>' +
+            "</div>" +
+            '<div class="burbuja-frase" id="escena-frase"></div>' +
+            '<div class="escena-controles">' +
+            botones +
+            "</div>" +
+            '<div class="tarjeta-escena" id="escena-tarjeta" role="button" tabindex="0"></div>' +
+            '<p class="escena-pista">Toca 🌷 🦋 🌳 o 💌 para abrir un mensaje</p>' +
+            "</div>",
+        );
+      }
+
       case "bloqueado":
         return base(
           d,
@@ -945,8 +1040,64 @@
     });
   }
 
+  /* Escena del jardín (día 22): mensajes interactivos y frases animadas */
+  function cablearEscena(cont, d) {
+    const escena = cont.querySelector("#escena-jardin");
+    if (!escena) return;
+    const datos = d.datos || {};
+    const mensajes = Array.isArray(datos.mensajes) ? datos.mensajes : [];
+    const frases = Array.isArray(datos.frases) ? datos.frases : [];
+    const tarjeta = cont.querySelector("#escena-tarjeta");
+    const frase = cont.querySelector("#escena-frase");
+    const chica = cont.querySelector("#escena-chica");
+
+    escena.querySelectorAll(".escena-hotspot").forEach((b) =>
+      b.addEventListener("click", () => {
+        const m = mensajes[Number(b.dataset.i)] || {};
+        if (!tarjeta) return;
+        tarjeta.innerHTML =
+          "<strong>" +
+          esc(m.titulo || "Mensaje") +
+          "</strong><p>" +
+          esc(m.texto || "") +
+          "</p><span class=\"cerrar-tarjeta\">Toca para cerrar ✕</span>";
+        tarjeta.classList.add("visible");
+      }),
+    );
+    const cerrar = () => {
+      if (tarjeta) tarjeta.classList.remove("visible");
+    };
+    if (tarjeta) {
+      tarjeta.addEventListener("click", cerrar);
+      tarjeta.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          cerrar();
+        }
+      });
+    }
+
+    if (!frases.length) return;
+    const mostrarFrase = () => {
+      if (!frase || !chica) return;
+      frase.textContent = frases[Math.floor(Math.random() * frases.length)];
+      frase.classList.add("visible");
+      chica.classList.add("sonrojada");
+      if (escenaTimeout) clearTimeout(escenaTimeout);
+      escenaTimeout = setTimeout(() => {
+        frase.classList.remove("visible");
+        chica.classList.remove("sonrojada");
+        escenaTimeout = null;
+      }, 3200);
+    };
+    const seg = Math.max(3, Number(datos.cadaSegundos) || 7);
+    setTimeout(mostrarFrase, 2500);
+    escenaInterval = setInterval(mostrarFrase, seg * 1000);
+  }
+
   function cablearSorpresa(cont, d) {
     aplicarImagenes(cont);
+    cablearEscena(cont, d);
 
     /* Reproductores */
     cont.querySelectorAll(".reproductor").forEach((rep) => {
@@ -996,17 +1147,32 @@
       audioSorpresa.push(a);
     });
 
-    /* Sobre secreto */
+    /* Sobre secreto: clic abre, clic en la carta la cierra */
     const sobre = $("sobre-misterioso");
-    if (sobre) {
-      const abrir = () => {
-        sobre.classList.add("abierto");
-        const msg = $("mensaje-secreto");
-        if (msg) msg.classList.add("visible");
+    const msg = $("mensaje-secreto");
+    const pista = $("pista-sobre");
+    if (sobre && msg) {
+      const alternar = () => {
+        const abierto = sobre.classList.toggle("abierto");
+        msg.classList.toggle("visible", abierto);
+        if (pista) pista.classList.toggle("oculta", abierto);
+        msg.tabIndex = abierto ? 0 : -1;
       };
-      sobre.addEventListener("click", abrir);
+      sobre.addEventListener("click", alternar);
       sobre.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") abrir();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          alternar();
+        }
+      });
+      msg.addEventListener("click", () => {
+        if (msg.classList.contains("visible")) alternar();
+      });
+      msg.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && msg.classList.contains("visible")) {
+          e.preventDefault();
+          alternar();
+        }
       });
     }
 
@@ -1412,6 +1578,12 @@
   function initMusica() {
     if (cancionActual()) musica.src = cancionActual();
     aplicarMusica();
+
+    /* Cuando termina una canción ambiental, pasa a la siguiente */
+    musica.addEventListener("ended", () => {
+      if (CANCIONES.length > 1)
+        cambiarCancion((prefMusica.indice || 0) + 1);
+    });
 
     $("musica-toggle").addEventListener("click", () => {
       prefMusica.activo = !prefMusica.activo;

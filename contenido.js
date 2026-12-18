@@ -29,7 +29,7 @@ window.DICIEMBRE_CONTIGO = {
       "Rockin' Around The Christmas Tree"
     ],
     "musicaAmbientalAleatoria": true,
-    "abrirHasta": 17,
+    "abrirHasta": 18,
     "volumenInicial": 0.5,
     "clic": {
       "emojis": [
@@ -513,12 +513,24 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       "dia": 18,
-      "titulo": "Sorpresa del día 18",
-      "subtitulo": "Disponible próximamente",
+      "titulo": "Cosas que me gustaría vivir contigo",
+      "subtitulo": "Lo que viene",
       "forma": "caja",
-      "tipo": "bloqueado",
-      "datos": {},
-      "oculto": false
+      "tipo": "planes",
+      "datos": {
+        "parrafos": [
+          "Hay muchísimas cosas que me gustaría vivir contigo mi amorcito. Planes que tengo en mente, lugares que quisiera conocer a tu lado y experiencias que me encantaría compartir contigo. No necesariamente tienen que ser cosas extraordinarias porque he aprendido que incluso los momentos más sencillos pueden convertirse en recuerdos preciosos cuando los comparto contigo. Me gustaría seguir descubriendo lugares, probar cosas nuevas, reírnos por cualquier tontería y tener muchísimas historias que algún día podamos recordar juntitos. No sé exactamente qué nos espera más adelante, pero hay muchas experiencias que me haría ilusión vivir contigo."
+        ],
+        "items": [
+          "Ir a un concierto juntos",
+          "Hacer un viaje juntos",
+          "Tener una noche de películas y dormir abrazaditos.",
+          "Cocinar algo juntos",
+          "Pasar una Navidad juntos",
+          "Conocer muchos restaurantes y probar comiditas nuevas.",
+          "Ir a la playa y ver juntos el amanecer."
+        ]
+      }
     },
     {
       "dia": 19,
@@ -551,7 +563,7 @@ window.DICIEMBRE_CONTIGO = {
       "dia": 22,
       "titulo": "Sorpresa del día 22",
       "subtitulo": "Disponible próximamente",
-      "forma": "paquete",
+      "forma": "ventana",
       "tipo": "bloqueado",
       "datos": {},
       "oculto": false

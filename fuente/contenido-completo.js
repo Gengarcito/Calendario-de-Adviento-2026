@@ -42,7 +42,7 @@ window.DICIEMBRE_CONTIGO = {
     nombresMusicaAmbiental3: ["Rockin' Around The Christmas Tree"],
     musicaAmbientalAleatoria: true,
     /* Abre también este día aunque aún no llegue su fecha. */
-    abrirHasta: 17,
+    abrirHasta: 18,
     volumenInicial: 0.5,
 
     clic: {
@@ -577,10 +577,14 @@ window.DICIEMBRE_CONTIGO = {
       tipo: "carta",
       datos: {
         parrafos: [
-          "[Escribe una carta de agradecimiento por los momentos compartidos y los detalles que más valoras.]",
-          "[Puedes mencionar cómo te ha cambiado los días el hecho de conocerla.]",
+          "Mi amorcito, hay muchas cosas por las que quisiera darte las gracias y quizás no siempre encuentro el momento para hacerlo. Gracias por cada instante que hemos compartido, por todas las veces que me has hecho sonreír, por las conversaciones interminables, por nuestras llamaditas que duraban horas, tus ocurrencias y por cada pequeño detalle que aunque quizás para ti no haya significado demasiado, para mí terminó siendo algo muy bonito.",
+          "Gracias por permitirme conocerte, por dejarme descubrir poco a poco tu mundo y por compartir conmigo tantas partes de ti. Gracias por las veces que me escuchaste, por tu paciencia, por tus muestras de cariño y por todas esas ocasiones en las que simplemente fuiste tú. Valoro muchísimo cada una de esas cositas, mi niña.",
+          "También quiero agradecerte por todo lo que me has permitido aprender. Conocerte me ha hecho vivir experiencias que antes no imaginaba, conocer sentimientos que no sabía que podía experimentar y entender lo importante que es cuidar a una persona que quieres.",
+          "No quiero dar por sentado ninguno de los momentos que hemos compartido ni las oportunidades que hemos tenido de estar juntos. Si algo tengo claro es que cada recuerdo contigo tiene un lugar especial para mí y que me siento muy afortunado de haber podido coincidir contigo.",
+          "Gracias por ser esa personita que llegó a mi vida y que terminó significando tanto para mí. No sé si alguna vez conseguiré agradecerte absolutamente todo, pero quería aprovechar este pequeño espacio para recordarte que valoro muchísimo haberte conocido y valoro la oportunidad que me diste para poder mejorar y el esfuerzo que haces por quedarte conmigo, te quiero con toda mi alma, con todo mi corazón y todo mi ser.",
+          "Gracias por tantas cositas, mi niña. Gracias por cada sonrisa, cada abrazo, cada conversación y cada recuerdo. Quizás no te lo diga siempre, pero hay muchísimas cosas que agradezco de tenerte en mi vida y nunca quisiera que pienses que no las valoro.",
         ],
-        firma: "[Tu nombre]",
+        firma: "Papita",
       },
     },
     {
@@ -591,7 +595,7 @@ window.DICIEMBRE_CONTIGO = {
       tipo: "planes",
       datos: {
         parrafos: [
-          "A veces pienso que, por mucho que conozca de ti, siempre habrá algo nuevo que descubrir. Todavía hay muchísimas historias que quisiera escuchar, sueños que quisiera conocer, gustos tuyos que quizás aún no conozco y tantas cosas que me gustaría que compartieras conmigo. No quiero quedarme solamente con lo que ya sé de ti, también quiero seguir conociendo a la Hillary de hoy, descubrir cómo cambias, qué cosas te emocionan, qué nuevos sueños tienes y todas esas pequeñas partes de ti que todavía no he tenido la oportunidad de conocer. Porque quererte también es tener curiosidad por tu mundo, por lo que piensas, por lo que sientes y por todo aquello que te hace ser tú.",
+          "A veces pienso que, por mucho que conozca de ti, siempre habrá algo nuevo que descubrir. Todavía hay muchísimas historias que quisiera escuchar, sueños que quisiera conocer, gustos tuyos que quizás aún no conozco y tantas cosas que me gustaría que compartieras conmigo. No quiero quedarme solamente con lo que ya sé de ti, también quiero seguir conociendo a la niña de hoy, descubrir cómo cambias, qué cosas te emocionan, qué nuevos sueños tienes y todas esas pequeñas partes de ti que todavía no he tenido la oportunidad de conocer. Porque quererte también es tener curiosidad por tu mundo, por lo que piensas, por lo que sientes y por todo aquello que te hace ser tú.",
         ],
         items: [
           "Tus sueños: quiero conocer todas esas cosas que deseas conseguir y acompañarte mientras trabajas por ellas.",
@@ -603,26 +607,61 @@ window.DICIEMBRE_CONTIGO = {
     },
     {
       dia: 21,
-      titulo: "Un secreto entre nosotros",
-      subtitulo: "Solo para ti",
+      titulo: "Algo que nunca te he contado",
+      subtitulo: "Una pequeña confesión de mi corazón",
       forma: "sobre",
       tipo: "secreto",
       datos: {
-        texto:
-          "[Escribe aquí el mensaje secreto: algo que nunca le hayas dicho y quieras guardar entre los dos.]",
-        firma: "[Tu nombre]",
+        parrafos: [
+          "Hay algo que quizás nunca te he dicho de esta manera mi niña. A veces me quedo pensando en lo curioso que es que, entre tantas personas que existen en el mundo, haya tenido la oportunidad de coincidir contigo y que hayamos llegado a tener esa conexión tan única con el primer mimito que nos hicimos. Aunque quizás en un principio todo parecía estar en contra y llegué a pensar que lo nuestro no era lo correcto, con el tiempo pude darme cuenta de que lo que tenemos es algo muy especial, algo que se sale de lo común y que precisamente por eso, me parece tan maravilloso.",
+          "Sé que en su momento te dije que no sabía si lo que estábamos haciendo estaba bien o mal, pero ahora que sé que no esta mal y tengo más claro lo que siento y lo especial que es lo nuestro, me hace muy feliz poder estar contigo. Sé que todavía existen limitaciones y obstáculos que hacen que no podamos estar juntos con la libertad que quisiéramos o mostrar lo nuestro ante los demás como nos gustaría, pero a pesar de todo eso yo quiero seguir construyendo lo nuestro, seguir compartiendo momentos contigo y cuidar esto tan bonito que tenemos.",
+          "Hay veces en las que vuelvo a recordar alguna conversación, una salida, una risa tuya o incluso alguna tontería que dijiste y sonrío sin darme cuenta. Quizás ni siquiera recuerdes esos momentos pero yo sí. Me gusta pensar que tengo pequeños recuerdos tuyos escondidos en distintas partes de mi día y que de repente cualquier cosita puede hacer que vuelva a mi cabecita alguno de ellos.",
+          "También me hace muchísima ilusión pensar en las cosas que podría hacer para sacarte una sonrisa. A veces me pongo a imaginar algún detalle, alguna sorpresa o cualquier pequeña ocurrencia que pudiera alegrarte el día. Me emociona pensar en preparar algo para ti, en ver tu carita cuando descubras una sorpresa o simplemente en conseguir que sonrías por alguna cosita que hice pensando en ti.",
+          "Y ni hablar de todas las veces que veo algo bonito, conozco algún lugar o imagino algún plan y pienso en lo lindo que sería si estuvieras conmigo en ese momento. Me hace ilusión imaginarte a mi lado, compartir esas experiencias, mirarte mientras disfrutamos de algo juntos y crear recuerdos que después podamos guardar con muchísimo cariño. Pensar en estar contigo, en compartir mi tiempo contigo y en todas esas pequeñas cosas que todavía quisiera vivir a tu lado me hace tan feliz mi amorcito.",
+          "Y este es mi secreto: aunque no siempre sepa cómo expresarlo, me siento muy afortunado de haberte conocido. Me haces ilusión de maneras que quizás ni imaginas. Me gusta pensar en ti, hacer cositas para ti, imaginar planes contigo y encontrar cualquier excusa para demostrarte lo mucho que te quiero.",
+          "Quería que supieras todo esto mi vida. No quería que este secreto se quedara guardado solamente en mi cabecita, ahora también es tuyo y si hay algo que quiero que tengas presente, es que me haces muy feliz y que todavía me emociona muchísimo pensar en todo lo bonito que podemos compartir juntitos 🐧✨💓.",
+        ],
+        firma: "Papita",
       },
     },
     {
       dia: 22,
-      titulo: "Tengo algo preparado",
-      subtitulo: "Una pista para ti",
-      forma: "paquete",
-      tipo: "pista",
+      titulo: "Nuestro jardín de tulipanes",
+      subtitulo: "Un lugar que inventé para los dos",
+      forma: "ventana",
+      tipo: "escena",
       datos: {
-        imagen: "assets/fotos/dia-22-pista.jpg",
-        texto:
-          "[Escribe la pista visual y el mensaje que anticipen la sorpresa del día 24.]",
+        /* Edita libremente los nombres, mensajes y frases. */
+        nombres: { chico: "Papita", chica: "Liz" },
+        cadaSegundos: 7,
+        mensajes: [
+          {
+            icono: "🌷",
+            titulo: "Los tulipanes",
+            texto: "Los puse porque siempre quise regalarte un jardín completo. Cada flor es un día que hemos compartido.",
+          },
+          {
+            icono: "🦋",
+            titulo: "Las mariposas",
+            texto: "Son las sorpresitas que van apareciendo sin hacer ruido, como los detalles que no planeo pero salen por ti.",
+          },
+          {
+            icono: "🌳",
+            titulo: "El árbol de nuestras iniciales",
+            texto: "Aquí quedan grabadas la L y la E. Aunque pasen los años, este árbol siempre va a saber que fuimos nosotros.",
+          },
+          {
+            icono: "💌",
+            titulo: "Para ti",
+            texto: "Si algún día dudas de cuánto te quiero, vuelve a este jardín: aquí siempre te estoy esperando, mi amorcito.",
+          },
+        ],
+        frases: [
+          "Te amo, mi amorcito 💖",
+          "Eres mi lugar favorito 🌷",
+          "Siempre te elegiría a ti ✨",
+          "Gracias por existir, mi niña 🐧",
+        ],
       },
     },
     {
